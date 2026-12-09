@@ -1,7 +1,7 @@
 class_name Player
 extends CharacterBody2D
 
-var character = Character
+var character: Character
 const speed = 200
 var last_direction: Vector2 = Vector2.RIGHT
 
