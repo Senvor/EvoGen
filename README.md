@@ -23,7 +23,8 @@ EvoGen (short for Evolution & Genesis) is a game I'm building in Godot. It's sti
 - **A walkable player** - a `CharacterBody2D` that moves with WASD at a fixed speed
 - **Directional animations** - idle and run animations for up, down and right (left just flips the right one), cut from a 32x32 sprite sheet
 - **A tile map** - a `TileMapLayer` using a temporary placeholder tileset
-- **A Character resource** - a data class for characters with a name, generation number, age, energy, traits, major events, alive/dead state with a cause of death, and links to a parent and children. It's set up but not used in the game yet.
+- **A Character resource** - a data class for characters with a name, generation number, age, energy, traits, major events, alive/dead state with a cause of death, and links to a parent and children. The bloodline system uses it.
+- **A bloodline system** - starts a bloodline with a first character, makes offspring for 100 energy, and moves to the next generation
 - **Crisp pixel art** - textures use nearest-neighbour filtering so sprites don't blur
 
 ## Controls
@@ -63,6 +64,8 @@ EvoGen/
 ├── scenes/
 │   └── main.tscn             # main scene: tile map + player
 ├── scripts/
+│   ├── main.gd               # starts the bloodline
+│   ├── bloodline.gd          # bloodline: offspring and generations
 │   ├── player.gd             # WASD movement and animations
 │   └── character.gd          # Character resource (generations, traits, parent/children)
 ├── sprites/
