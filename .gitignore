@@ -5,3 +5,6 @@
 # OS / editor
 .DS_Store
 Thumbs.db
+
+# Web export
+/build/
