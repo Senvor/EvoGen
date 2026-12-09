@@ -1,6 +1,6 @@
 extends Node
 
-signal generation_changed
+signal generation_changed(new_character: Character)
 
 var current_character: Character = null
 var all_characters: Array[Character] = []
@@ -19,9 +19,10 @@ func create_offspring(p_name: String) -> Character:
 		current_character.energy -= 100
 		var child := Character.new(p_name, current_character.generation + 1, current_character)
 		all_characters.append(child)
+		current_character.children.append(child)
 		return child
 
 func advance_generation(new_character: Character) -> void:
 	current_character.die()
 	current_character = new_character
-	generation_changed.emit()
+	generation_changed.emit(current_character)
