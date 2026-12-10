@@ -8,8 +8,11 @@ extends CanvasLayer
 func show_character(c: Character) -> void:
 	name_label.text = c.character_name
 	generation_label.text = "Gen %d" % c.generation
-	age_label.text = "Age %d" % int(c.age)
+	set_age(int(c.age))
 	set_energy(c.energy)
 
 func set_energy(value: int) -> void:
 	energy_label.text = "Energy %d" % value
+
+func set_age(value: int) -> void:
+	age_label.text = "Age %d" % value

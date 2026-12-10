@@ -2,6 +2,10 @@ extends Node
 
 signal generation_changed(new_character: Character)
 signal energy_changed(new_energy: int)
+signal age_changed(new_age: int)
+signal bloodline_ended(last_character: Character)
+
+@export var age_rate: float = 1.0 # years of age per real second
 
 var current_character: Character = null
 var all_characters: Array[Character] = []
@@ -12,6 +16,8 @@ func start_new_bloodline() -> void:
 	all_characters.append(first_character)
 
 func create_offspring(p_name: String) -> Character:
+	if not current_character.is_alive:
+		return null
 	if current_character.energy < 100:
 		print("Not enough energy!")
 		return null
@@ -28,3 +34,20 @@ func advance_generation(new_character: Character) -> void:
 	current_character.die("Replaced by offspring")
 	current_character = new_character
 	generation_changed.emit(current_character)
+
+func _process(delta: float) -> void:
+	if current_character == null or not current_character.is_alive:
+		return
+	var old_year := int(current_character.age)
+	current_character.age += delta * age_rate
+	var new_year := int(current_character.age)
+	if new_year != old_year:
+		age_changed.emit(new_year)
+	if current_character.age >= current_character.max_lifespan:
+		_die_of_old_age()
+
+func _die_of_old_age() -> void:
+	var c := current_character
+	assert(c.children.is_empty(), "v1: a character with a children should already be dead")
+	c.die("old age")
+	bloodline_ended.emit(c)
