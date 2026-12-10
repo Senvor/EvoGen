@@ -311,6 +311,7 @@ script = ExtResource("1_tbgi4")
 
 [node name="Bloodline" type="Node" parent="." unique_id=72483188]
 script = ExtResource("2_tefeu")
+age_rate = 0.2
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1947875677]
 position = Vector2(0, -2)

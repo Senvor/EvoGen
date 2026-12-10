@@ -48,6 +48,6 @@ func _process(delta: float) -> void:
 
 func _die_of_old_age() -> void:
 	var c := current_character
-	assert(c.children.is_empty(), "v1: a character with a children should already be dead")
+	assert(c.children.is_empty(), "v1: a character with children should already be dead")
 	c.die("old age")
 	bloodline_ended.emit(c)
