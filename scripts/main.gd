@@ -15,7 +15,6 @@ func _ready() -> void:
 	bloodline.generation_changed.connect(on_generation_changed)
 	bloodline.age_changed.connect(hud.set_age)
 	bloodline.bloodline_ended.connect(on_bloodline_ended)
-	print("limits: ", camera.limit_left, " ", camera.limit_top, " ", camera.limit_right, " ", camera.limit_bottom)
 
 func on_generation_changed(new_character: Character) -> void:
 	player.character = new_character
