@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
-"""EvoGen test world generator: 200x150 cells, baked into scenes/world_test.tscn."""
+"""EvoGen test world generator: 200x150 cells, writes tile_map_data into scenes/main.tscn."""
 import random, math, struct, base64, collections
 from PIL import Image, ImageDraw
+import os as _o
+_root=_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'..')
+_os_path_tiles=_o.path.join(_root,'tilesets','evogen_test_tiles.png')
+_os_path_preview=_o.path.join(_root,'tools','world_preview.png')
 
 W, H = 200, 150          # interior incl. border: cells x -1..198, y -1..148
 OX, OY = -1, -1
@@ -271,7 +275,7 @@ for name,(ax,ay) in T.items():
         d.rectangle([x0,y0,x0+15,y0+15],fill=(88,140,74,255)); d.ellipse([x0+3,y0+3,x0+12,y0+12],fill=(90,70,60,255)); d.polygon([(x0+5,y0+11),(x0+8,y0+3),(x0+11,y0+11)],fill=(250,160,40,255))
     if name=='border':
         d.rectangle([x0+1,y0+1,x0+14,y0+14],outline=(60,60,66,255))
-sheet.save('./evogen_test_tiles.png')
+sheet.save(_os_path_tiles)
 
 # preview (4px per cell) with POI labels
 pv=Image.new('RGB',(W*4,H*4))
@@ -280,7 +284,7 @@ for y in range(H):
     for x in range(W): pd.rectangle([x*4,y*4,x*4+3,y*4+3],fill=COLORS[g[y][x]])
 pd.rectangle([sx*4-3,sy*4-3,sx*4+6,sy*4+6],outline=(255,0,0))
 pv=pv.resize((W*5,H*5),Image.NEAREST)
-pv.save('./world_preview.png')
+pv.save(_os_path_preview)
 
 # tile_map_data
 b=struct.pack('<H',0); n=0
@@ -314,5 +318,9 @@ scale = Vector2(3, 3)
 tile_map_data = PackedByteArray("%s")
 tile_set = SubResource("TileSet_world")
 ''' % ('\n'.join(atlas_lines), data)
-open('./world_test.tscn','w').write(tscn)
+import re as _re, os as _os
+_main=_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'..','scenes','main.tscn')
+_m=open(_main).read()
+_m=_re.sub(r'^tile_map_data = .*$', lambda _: 'tile_map_data = PackedByteArray("%s")'%data, _m, count=1, flags=_re.M)
+open(_main,'w').write(_m)
 print('cells',n,'tscn bytes',len(tscn))
