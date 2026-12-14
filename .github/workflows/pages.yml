@@ -40,6 +40,8 @@ jobs:
           "$RUNNER_TEMP/godot" --headless --import || true
           "$RUNNER_TEMP/godot" --headless --export-release "Web" build/web/play/index.html
           test -f build/web/play/index.html
+          python3 -c "p='build/web/play/index.html';s=open(p).read();g=open('site/nogl.html').read();s=s.replace('</head>',g+'</head>',1);open(p,'w').write(s)"
+          grep -q 'webgl2' build/web/play/index.html
           cp site/index.html site/player.png site/tiles.png build/web/
           echo "evogen.senvor.dev" > build/web/CNAME
           touch build/web/.nojekyll

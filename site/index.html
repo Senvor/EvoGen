@@ -54,15 +54,18 @@ nav a.l:hover{color:var(--txt)}
 .overlay[hidden]{display:none}
 .gbtn{display:grid;place-items:center;background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.35);border-radius:8px;color:#fff;font-size:12px;user-select:none;-webkit-user-select:none;touch-action:none}
 .gbtn{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));right:18px;width:76px;height:76px;border-radius:50%;display:none;font-size:16px;flex-direction:column;gap:4px;align-content:center}
-.gbtn small{font-size:6px;opacity:.8}
+.gbtn small{font-size:8px;opacity:.85}
 .gbtn:active{background:rgba(155,225,93,.55);transform:scale(.94)}
 .joy{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(0,0,0,.28);pointer-events:none;opacity:.55;transition:opacity .15s}
 .joy.on{opacity:1}
+.joy b{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);font:600 12px system-ui,sans-serif;color:#fff;text-shadow:1px 1px 0 #000,0 0 6px #000;white-space:nowrap;animation:joyp 1.6s ease-in-out infinite}
+.joy.on b,.joy.used b{display:none}
+@keyframes joyp{50%{opacity:.45}}
 .joy i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid #000}
 .joy,.fsbtn{display:none}
 .touch .gbtn{display:grid}.touch .joy{display:block}.touch .fsbtn{display:grid}
 .touch .game.live{touch-action:none}
-.fsbtn{position:absolute;top:8px;right:8px;width:40px;height:40px;place-items:center;background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.35);border-radius:8px;color:#fff;font-size:18px;cursor:pointer;z-index:3}
+.fsbtn{position:absolute;top:8px;right:8px;width:46px;height:46px;place-items:center;background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.35);border-radius:8px;color:#fff;font-size:18px;cursor:pointer;z-index:3}
 .touch .seed{display:none}
 .game:fullscreen{aspect-ratio:auto;max-height:none;height:100%;border:0;border-radius:0;box-shadow:none}
 .game:-webkit-full-screen{aspect-ratio:auto;max-height:none;height:100%;border:0;border-radius:0}
@@ -90,6 +93,8 @@ h2{font-size:clamp(15px,2.8vw,21px);margin-bottom:10px;color:var(--acc);line-hei
 .pin{position:absolute;transform:translate(-50%,-100%);font-size:8px;line-height:1;color:#fff;background:rgba(0,0,0,.72);border:1px solid #000;padding:4px 5px;white-space:nowrap;pointer-events:none}
 .pin::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-3px;border:3px solid transparent;border-top-color:rgba(0,0,0,.72)}
 .you{background:var(--acc);color:#14260a}
+.pin.pl{transform:translate(-6px,-100%)}.pin.pl::after{left:6px;margin-left:-3px}
+.pin.pr{transform:translate(calc(-100% + 6px),-100%)}.pin.pr::after{left:auto;right:3px;margin-left:0}
 .places{display:flex;flex-direction:column;gap:8px}
 .place{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px}
 .place b{display:block;font-size:14px}
@@ -142,18 +147,18 @@ pre.sheet .k{color:var(--acc)}pre.sheet .c{color:#6f7f67}
  .hero{padding:22px 0 18px}
  .hero .tag{font-size:16px;margin:10px 0 16px}
  .game{aspect-ratio:3/4;max-height:70vh;max-height:70svh;border-width:3px;box-shadow:0 0 0 3px var(--line),0 12px 30px rgba(0,0,0,.5)}
- .hud{top:8px;left:8px;font-size:8px;line-height:1.9}
+ .hud{top:10px;left:10px;font-size:10px;line-height:1.9}
  .hud .bar{width:92px;height:6px;border-width:1px}
- .toast{font-size:8px;line-height:1.7;bottom:auto;top:42%;white-space:normal;width:max-content;max-width:86%;text-align:center}
+ .toast{font:600 14px/1.45 system-ui,sans-serif;padding:8px 12px;bottom:auto;top:42%;white-space:normal;width:max-content;max-width:86%;text-align:center}
  .overlay p{font-size:14px}
  .under{gap:10px}
  .under .btn{flex:1 1 140px;justify-content:center;padding:14px 12px}
  .under .hint{flex-basis:100%;font-size:13px}
  section{padding:44px 0}
  .lede{margin-bottom:20px;font-size:15px}
- .pin{font-size:11px;padding:2px 3px;font-family:system-ui,sans-serif}
+ .pin{font-size:13px;padding:2px 3px;font-family:system-ui,sans-serif}
  .pin .nm{display:none}.pin .ic{display:inline}
- .you{font-size:7px;font-family:"Press Start 2P",monospace;padding:3px 4px}
+ .you{font:700 11px system-ui,sans-serif;padding:2px 4px}
  .places{display:grid;grid-template-columns:1fr 1fr;gap:6px}
  .place{padding:8px 10px;font-size:13px}.place b{font-size:13px}.place span{font-size:12px;line-height:1.45;display:block}
  .legend{grid-template-columns:repeat(2,1fr);gap:6px}
@@ -194,7 +199,7 @@ footer{padding:36px 0;border-top:1px solid var(--line);color:var(--dim);font-siz
     </div>
     <div class="seed pix" id="seedTxt"></div>
     <div class="toast pix" id="toast"></div>
-    <div class="joy" id="joy"><i id="knob"></i></div>
+    <div class="joy" id="joy"><b>Drag to walk</b><i id="knob"></i></div>
     <div class="gbtn pix" id="gbtn">G<small>CHILD</small></div>
     <button class="fsbtn" id="fsbtn" aria-label="Full screen">⛶</button>
     <div class="overlay" id="start">
@@ -440,7 +445,21 @@ function drawMini(){
   const IC={village:'🏠',keep:'🏰',ruins:'🏛',fishing:'🎣',cave:'⛰',desert:'🏜',forest_camp:'🔥',stones:'🗿',lake:'💧',hub:'✚'};
   for(const k in world.labels){const [n,p]=world.labels[k];const el=document.createElement('div');el.className='pin pix';el.innerHTML='<span class="ic">'+(IC[k]||'•')+'</span><span class="nm">'+n+'</span>';el.title=n;el.style.left=(p[0]/W*100)+'%';el.style.top=(p[1]/H*100)+'%';mapwrap.appendChild(el)}
   const you=document.createElement('div');you.className='pin pix you';you.id='youPin';you.textContent='YOU';mapwrap.appendChild(you);movePin();
+  requestAnimationFrame(fixPins);
 }
+function fixPins(){ // keep labels inside the map and off each other
+  const box=mapwrap.getBoundingClientRect();if(!box.width)return;const placed=[];
+  mapwrap.querySelectorAll('.pin:not(.you)').forEach(el=>{
+    el.classList.remove('pl','pr');el.style.marginTop='';
+    let r=el.getBoundingClientRect();
+    if(r.left<box.left+2)el.classList.add('pl');else if(r.right>box.right-2)el.classList.add('pr');
+    for(let i=0;i<6;i++){r=el.getBoundingClientRect();
+      const hit=placed.find(q=>r.left<q.right&&r.right>q.left&&r.top<q.bottom&&r.bottom>q.top);if(!hit)break;
+      const up=r.top-(r.bottom-hit.top)-2>box.top;el.style.marginTop=(parseFloat(el.style.marginTop||0)+(up?-(r.bottom-hit.top)-2:(hit.bottom-r.top)+2))+'px'}
+    r=el.getBoundingClientRect();if(r.top<box.top)el.style.marginTop=(parseFloat(el.style.marginTop||0)+box.top-r.top+1)+'px';
+    placed.push(el.getBoundingClientRect())});
+}
+addEventListener('resize',()=>requestAnimationFrame(fixPins));
 function movePin(){const y=$('youPin');if(!y)return;y.style.left=(player.x/TS/W*100)+'%';y.style.top=((player.y-6)/TS/H*100)+'%'}
 
 /* ---------- movement & render ---------- */
@@ -495,8 +514,10 @@ addEventListener('keydown',e=>{const k=e.key.toLowerCase();
   keys[k]=true;if(k=='g'&&!e.repeat)haveChild();});
 addEventListener('keyup',e=>{const k=e.key.toLowerCase();keys[k]=false;const kk=document.querySelector('.key[data-k="'+k+'"]');kk&&kk.classList.remove('on')});
 function inView(){const r=$('game').getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}
-const isTouch=matchMedia('(pointer:coarse)').matches||'ontouchstart' in window;
+let isTouch=matchMedia('(pointer:coarse), (any-pointer:coarse)').matches||'ontouchstart' in window;
 if(isTouch)document.documentElement.classList.add('touch');
+// a touchscreen laptop with a mouse: switch on the touch controls the first time a finger lands
+addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!isTouch){isTouch=true;document.documentElement.classList.add('touch');joyHome()}},{capture:true});
 /* floating joystick: thumb down anywhere on the left 60% of the game */
 const game=$('game'),joy=$('joy'),knob=$('knob');let joyId=null,jx=0,jy=0;
 function joyHome(){const r=game.getBoundingClientRect();joy.style.left='78px';joy.style.top=(r.height-78)+'px';knob.style.transform='';joy.classList.remove('on')}
@@ -505,7 +526,7 @@ game.addEventListener('pointerdown',e=>{
   if(!isTouch||!running||over||joyId!==null||e.target.closest('.gbtn,.fsbtn,.overlay'))return;
   const r=game.getBoundingClientRect();if(e.clientX-r.left>r.width*0.6)return;
   e.preventDefault();joyId=e.pointerId;game.setPointerCapture(e.pointerId);
-  jx=e.clientX-r.left;jy=e.clientY-r.top;joy.style.left=jx+'px';joy.style.top=jy+'px';joy.classList.add('on');});
+  joy.classList.add('used');jx=e.clientX-r.left;jy=e.clientY-r.top;joy.style.left=jx+'px';joy.style.top=jy+'px';joy.classList.add('on');});
 game.addEventListener('pointermove',e=>{if(e.pointerId!==joyId)return;e.preventDefault();
   const r=game.getBoundingClientRect();let dx=e.clientX-r.left-jx,dy=e.clientY-r.top-jy;const d=Math.hypot(dx,dy),max=48;
   if(d>max){dx*=max/d;dy*=max/d}knob.style.transform='translate('+dx+'px,'+dy+'px)';joyV.x=dx/max;joyV.y=dy/max;});
