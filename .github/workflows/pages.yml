@@ -34,11 +34,13 @@ jobs:
 
       - name: Export web build
         run: |
-          mkdir -p build/web
+          mkdir -p build/web/play
           touch build/.gdignore
+          touch site/.gdignore
           "$RUNNER_TEMP/godot" --headless --import || true
-          "$RUNNER_TEMP/godot" --headless --export-release "Web" build/web/index.html
-          test -f build/web/index.html
+          "$RUNNER_TEMP/godot" --headless --export-release "Web" build/web/play/index.html
+          test -f build/web/play/index.html
+          cp site/index.html site/player.png site/tiles.png build/web/
           echo "evogen.senvor.dev" > build/web/CNAME
           touch build/web/.nojekyll
 
