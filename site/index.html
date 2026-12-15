@@ -144,14 +144,46 @@ pre.sheet .k{color:var(--acc)}pre.sheet .c{color:#6f7f67}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 @media(max-width:820px){.two{grid-template-columns:1fr}}
 /* controls */
-.keys{display:flex;gap:28px;flex-wrap:wrap;align-items:center}
-.wasd{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:52px 52px;gap:6px}
-.key{display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line);border-bottom-width:5px;border-radius:8px;font-size:13px;transition:.08s}
-.key.w{grid-column:2;grid-row:1}.wasd .key:not(.w){grid-row:2}
-.key.on{border-color:var(--acc);color:var(--acc);transform:translateY(3px);border-bottom-width:2px}
-.key.g{width:52px;height:52px}
-.keys p{color:var(--dim);font-size:14px;max-width:420px}
-.keys p b{color:var(--txt)}
+.ctl{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:940px){.ctl{grid-template-columns:1fr;gap:18px}.kbw{text-align:center}.kbcap{justify-content:center}}
+.kbw{container-type:inline-size;min-width:0}
+.kb{--u:min(44px,calc((100cqw - 4px) / 12.6));--g:calc(var(--u)*.11);display:inline-flex;gap:calc(var(--u)*.5);align-items:flex-end;padding:calc(var(--u)*.26);background:linear-gradient(#141b12,#0d110c);border:1px solid var(--line);border-radius:calc(var(--u)*.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 14px 30px rgba(0,0,0,.45);position:relative;max-width:100%}
+.kb .blk{display:flex;flex-direction:column;gap:var(--g)}
+.kb .row{display:flex;gap:var(--g)}
+.kb .arrows{display:grid;grid-template-columns:repeat(3,var(--u));grid-auto-rows:var(--u);gap:var(--g)}
+.kb .arrows .up{grid-column:2;grid-row:1}.kb .arrows .k:not(.up){grid-row:2}
+.kb .blk{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - var(--u)*.8),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - var(--u)*.8),transparent)}
+.k{--w:1;width:calc(var(--u)*var(--w) + var(--g)*(var(--w) - 1));height:var(--u);display:grid;place-items:center;border-radius:calc(var(--u)*.14);background:#1a2217;border:1px solid #263222;border-bottom-width:calc(var(--u)*.09 + 1px);color:#55624f;font-size:calc(var(--u)*.2);line-height:1;user-select:none;-webkit-user-select:none;transition:transform .07s,border-width .07s,background .15s,color .15s,box-shadow .15s;white-space:nowrap;overflow:hidden}
+.k small{font-size:calc(var(--u)*.16);letter-spacing:0}
+.k.use{background:#25331f;border-color:#3d5a2e;color:var(--txt);cursor:pointer;font-size:calc(var(--u)*.3)}
+.k.use[data-grp=walk]{border-color:#4f7a37;box-shadow:inset 0 0 0 1px rgba(155,225,93,.18)}
+.k.use[data-grp=child]{background:#33301b;border-color:#8a7a3c;color:var(--sand)}
+.k.demo{background:#1d2a2f;border-color:#35525e;color:#a9d3e6;font-size:calc(var(--u)*.26)}
+.k.on,.k.down{transform:translateY(calc(var(--u)*.06));border-bottom-width:1px}
+.k.hot{background:#2f4a22;border-color:var(--acc);color:#fff;box-shadow:0 0 0 1px var(--acc),0 0 calc(var(--u)*.4) rgba(155,225,93,.45)}
+.k.hot[data-grp=child]{background:#4a4220;border-color:var(--sand);box-shadow:0 0 0 1px var(--sand),0 0 calc(var(--u)*.4) rgba(232,207,143,.45)}
+.k.hot.demo{background:#22404c;border-color:#7cc4e4;box-shadow:0 0 0 1px #7cc4e4,0 0 calc(var(--u)*.4) rgba(124,196,228,.4)}
+.k.down:not(.use){background:#263022;color:var(--dim)}
+.kbcap{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--dim)}
+.kbcap i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.kbcap .cg{background:#4f7a37}.kbcap .cs{background:#8a7a3c}.kbcap .cb{background:#35525e}
+.klist{list-style:none;display:flex;flex-direction:column;gap:8px}
+.klist li{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:8px;padding:12px 14px;cursor:default;transition:border-color .15s,background .15s,transform .15s}
+.klist li[data-grp]{cursor:pointer}
+.klist li.hot{background:var(--panel2);border-color:var(--acc);box-shadow:0 0 18px rgba(155,225,93,.12)}
+.klist li[data-grp=walk]{border-left-color:#4f7a37}.klist li[data-grp=child]{border-left-color:#8a7a3c}.klist li[data-grp=arrows],.klist li[data-grp=start]{border-left-color:#35525e}
+.klist li[data-grp=child].hot{border-color:var(--sand)}.klist li[data-grp=arrows].hot,.klist li[data-grp=start].hot{border-color:#7cc4e4}
+.klist .ks{display:flex;gap:4px;flex-wrap:wrap}
+.klist li.tonly{display:none}.touch .klist li.tonly{display:grid;order:-1}.klist .ks .joyico,.klist .ks .gico{margin-left:6px}
+.klist kbd{font-size:9px;padding:4px 6px}
+.klist b{display:block;font-size:15px}
+.klist p{color:var(--dim);font-size:13.5px;line-height:1.5}
+.klist .tag{display:inline-block;font:700 10px/1 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:3px 6px;border-radius:4px;margin-left:6px;vertical-align:2px;background:#1d2a2f;color:#a9d3e6}
+.klist .tag.g{background:#22311c;color:var(--acc)}
+.joyico{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.35);display:grid;place-items:center;background:rgba(0,0,0,.35)}.joyico::after{content:"";width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.75)}
+.gico{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.35);display:grid;place-items:center;background:rgba(0,0,0,.45);font-size:11px;color:#fff}
+@media(max-width:700px){.klist kbd{font-size:8px;padding:3px 4px}.klist li{grid-template-columns:84px 1fr;gap:10px;padding:10px 12px}.klist b{font-size:14px}.klist p{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.k,.klist li{transition:none}}
 /* devlog */
 .log{display:flex;flex-direction:column;gap:8px}
 .entry{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none}
@@ -309,16 +341,20 @@ footer a:hover{color:var(--acc)}
 
 <section id="controls"><div class="wrap">
   <h2 class="pix">Controls</h2>
-  <div class="keys">
-    <div class="konly kgroup">
-    <div class="wasd">
-      <div class="key w pix" data-k="w">W</div>
-      <div class="key pix" data-k="a">A</div><div class="key pix" data-k="s">S</div><div class="key pix" data-k="d">D</div>
+  <p class="lede"><span class="konly">Press a key on your keyboard and watch it light up here, or hover a key to see what it does.</span><span class="tonly">Tap a key to see what it does. On your phone the demo has its own touch controls, listed below.</span></p>
+  <div class="ctl">
+    <div class="kbw">
+      <div class="kb" id="kb" aria-label="Keyboard showing the EvoGen controls"><div class="blk"><div class="row"><div class="k pix" data-code="Escape" aria-hidden="true" style="--w:1.25">Esc</div><div class="k pix" data-code="Digit1" aria-hidden="true">1</div><div class="k pix" data-code="Digit2" aria-hidden="true">2</div><div class="k pix" data-code="Digit3" aria-hidden="true">3</div><div class="k pix" data-code="Digit4" aria-hidden="true">4</div><div class="k pix" data-code="Digit5" aria-hidden="true">5</div><div class="k pix" data-code="Digit6" aria-hidden="true">6</div><div class="k pix" data-code="Digit7" aria-hidden="true" style="--w:.5"></div></div><div class="row"><div class="k pix" data-code="Tab" aria-hidden="true" style="--w:1.5"><small>Tab</small></div><div class="k pix" data-code="KeyQ" aria-hidden="true">Q</div><div class="k pix use" data-code="KeyW" data-grp="walk" tabindex="0" role="button" aria-label="W">W</div><div class="k pix" data-code="KeyE" aria-hidden="true">E</div><div class="k pix" data-code="KeyR" aria-hidden="true">R</div><div class="k pix" data-code="KeyT" aria-hidden="true">T</div><div class="k pix" data-code="KeyY" aria-hidden="true" style="--w:1.25">Y</div></div><div class="row"><div class="k pix" data-code="CapsLock" aria-hidden="true" style="--w:1.75"><small>Caps</small></div><div class="k pix use" data-code="KeyA" data-grp="walk" tabindex="0" role="button" aria-label="A">A</div><div class="k pix use" data-code="KeyS" data-grp="walk" tabindex="0" role="button" aria-label="S">S</div><div class="k pix use" data-code="KeyD" data-grp="walk" tabindex="0" role="button" aria-label="D">D</div><div class="k pix" data-code="KeyF" aria-hidden="true">F</div><div class="k pix use" data-code="KeyG" data-grp="child" tabindex="0" role="button" aria-label="G">G</div><div class="k pix" data-code="KeyH" aria-hidden="true">H</div></div><div class="row"><div class="k pix" data-code="ShiftLeft" aria-hidden="true" style="--w:2.25"><small>Shift</small></div><div class="k pix" data-code="KeyZ" aria-hidden="true">Z</div><div class="k pix" data-code="KeyX" aria-hidden="true">X</div><div class="k pix" data-code="KeyC" aria-hidden="true">C</div><div class="k pix" data-code="KeyV" aria-hidden="true">V</div><div class="k pix" data-code="KeyB" aria-hidden="true">B</div><div class="k pix" data-code="KeyN" aria-hidden="true" style="--w:.5"></div></div><div class="row"><div class="k pix" data-code="ControlLeft" aria-hidden="true" style="--w:1.25"><small>Ctrl</small></div><div class="k pix" data-code="AltLeft" aria-hidden="true" style="--w:1.25"><small>Alt</small></div><div class="k pix use demo" data-code="Space" data-grp="start" tabindex="0" role="button" aria-label="Space" style="--w:4.75"><small>Space</small></div><div class="k pix" data-code="AltRight" aria-hidden="true" style="--w:.5"></div></div></div><div class="arrows"><div class="k pix use demo up" data-code="ArrowUp" data-grp="arrows" tabindex="0" role="button" aria-label="▲">▲</div><div class="k pix use demo" data-code="ArrowLeft" data-grp="arrows" tabindex="0" role="button" aria-label="◀">◀</div><div class="k pix use demo" data-code="ArrowDown" data-grp="arrows" tabindex="0" role="button" aria-label="▼">▼</div><div class="k pix use demo" data-code="ArrowRight" data-grp="arrows" tabindex="0" role="button" aria-label="▶">▶</div></div></div>
+      <div class="kbcap"><span><i class="cg"></i>Walk</span><span><i class="cs"></i>Have a child</span><span><i class="cb"></i>Web demo only</span></div>
     </div>
-    <div class="key g pix" data-k="g">G</div>
-    </div>
-    <p class="tonly"><b>On your phone</b>, put a thumb down anywhere on the left of the game and drag to walk, in any direction. Tap <b>G</b> to have a child. ⛶ goes full screen.</p>
-    <p><b>WASD</b> walks in eight directions, with idle and run animations facing up, down, left and right. <b>G</b> has a child and moves you to the next generation (a test key for now, until the real way to have a family lands).</p>
+    <ul class="klist" id="klist">
+      <li data-grp="walk"><span class="ks"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><div><b>Walk<span class="tag g">Game</span></b><p>Eight directions, with idle and run animations facing up, down, left and right.</p></div></li>
+      <li data-grp="child"><span class="ks"><kbd>G</kbd></span><div><b>Have a child<span class="tag g">Game</span></b><p>Moves you to the next generation. A test key for now, until the real way to have a family lands.</p></div></li>
+      <li data-grp="arrows"><span class="ks"><kbd>▲</kbd><kbd>◀</kbd><kbd>▼</kbd><kbd>▶</kbd></span><div><b>Walk, arrow keys<span class="tag">Demo</span></b><p>The demo on this page also takes the arrow keys. The game itself uses WASD.</p></div></li>
+      <li data-grp="start"><span class="ks"><kbd>Space</kbd><kbd>Enter</kbd></span><div><b>Start the demo<span class="tag">Demo</span></b><p>When the demo is selected, starts it. Clicking it works too.</p></div></li>
+      <li class="tonly"><span class="ks"><span class="joyico"></span></span><div><b>Drag to walk<span class="tag">Touch</span></b><p>Put a thumb down anywhere on the left of the demo and drag, in any direction.</p></div></li>
+      <li class="tonly"><span class="ks"><span class="gico pix">G</span></span><div><b>Tap G for a child<span class="tag">Touch</span></b><p>The round G button, bottom right of the demo. ⛶ goes full screen.</p></div></li>
+    </ul>
   </div>
 </div></section>
 
@@ -537,11 +573,10 @@ $('reroll').onclick=()=>{newWorld();rendered=false;if(!running)go();document.get
 $('game').tabIndex=0;
 const gameKeys=['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','g'];
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();
-  const kk=document.querySelector('.key[data-k="'+k+'"]');kk&&kk.classList.add('on');
   if(!running){if((k=='enter'||k==' ')&&document.activeElement===$('game')){e.preventDefault();go()}return}
   if(gameKeys.includes(k)&&inView()){e.preventDefault()}
   keys[k]=true;if(k=='g'&&!e.repeat&&inView())haveChild();});
-addEventListener('keyup',e=>{const k=e.key.toLowerCase();keys[k]=false;const kk=document.querySelector('.key[data-k="'+k+'"]');kk&&kk.classList.remove('on')});
+addEventListener('keyup',e=>{const k=e.key.toLowerCase();keys[k]=false});
 function inView(){const r=$('game').getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}
 let isTouch=matchMedia('(pointer:coarse), (any-pointer:coarse)').matches||'ontouchstart' in window;
 if(isTouch)document.documentElement.classList.add('touch');
@@ -567,6 +602,32 @@ $('fsbtn').addEventListener('click',e=>{e.stopPropagation();
   const fs=document.fullscreenElement||document.webkitFullscreenElement;
   if(fs){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}
   else{const rq=game.requestFullscreen||game.webkitRequestFullscreen;if(rq)rq.call(game);if(!running)go()}});
+
+/* ---------- controls keyboard: hover/focus sync + live key sync (never preventDefault) ---------- */
+(()=>{const kb=$('kb'),list=$('klist');if(!kb||!list)return;
+  const keyEls=[...kb.querySelectorAll('.k[data-code]')],rows=[...list.querySelectorAll('li[data-grp]')];
+  const byCode={};keyEls.forEach(el=>byCode[el.dataset.code]=el);
+  let hoverGrp=null,pinned=null;const held=new Set();
+  function paint(){const live=new Set();held.forEach(c=>{const g=byCode[c]&&byCode[c].dataset.grp;g&&live.add(g)});
+    const act=hoverGrp||pinned;
+    keyEls.forEach(el=>{const g=el.dataset.grp;el.classList.toggle('hot',!!g&&(g===act||live.has(g)));el.classList.toggle('down',held.has(el.dataset.code))});
+    rows.forEach(r=>r.classList.toggle('hot',r.dataset.grp===act||live.has(r.dataset.grp)))}
+  const set=g=>{hoverGrp=g;paint()};
+  [...keyEls.filter(e=>e.dataset.grp),...rows].forEach(el=>{
+    el.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')set(el.dataset.grp)});
+    el.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')set(null)});
+    el.addEventListener('focus',()=>set(el.dataset.grp));el.addEventListener('blur',()=>set(null));
+    el.addEventListener('click',()=>{pinned=pinned===el.dataset.grp?null:el.dataset.grp;paint()});});
+  rows.forEach(r=>r.tabIndex=0);
+  // map a key event to a visual key: physical code first (the game reads physical keys), then the typed key
+  const alias={Enter:'Space',NumpadEnter:'Space',ShiftRight:'ShiftLeft',ControlRight:'ControlLeft'};
+  function codeOf(e){if(byCode[e.code])return e.code;if(alias[e.code])return alias[e.code];const k=(e.key||'').toLowerCase();
+    if(k.length===1&&k>='a'&&k<='z')return'Key'+k.toUpperCase();if(k===' ')return'Space';if(k==='enter')return'Space';
+    const m={arrowup:'ArrowUp',arrowdown:'ArrowDown',arrowleft:'ArrowLeft',arrowright:'ArrowRight',escape:'Escape'};return m[k]||null}
+  addEventListener('keydown',e=>{const c=codeOf(e);if(c&&byCode[c]&&!held.has(c)){held.add(c);paint()}},{passive:true});
+  addEventListener('keyup',e=>{const c=codeOf(e);if(c&&held.delete(c))paint()},{passive:true});
+  addEventListener('blur',()=>{if(held.size){held.clear();paint()}});
+})();
 
 /* ---------- devlog ---------- */
 function ago(d){const s=(Date.now()-new Date(d))/1e3;for(const[n,w]of[[31536e3,'year'],[2592e3,'month'],[86400,'day'],[3600,'hour'],[60,'minute']]){const v=Math.floor(s/n);if(v>=1)return v+' '+w+(v>1?'s':'')+' ago'}return'just now'}
