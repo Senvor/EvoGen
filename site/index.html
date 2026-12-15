@@ -439,7 +439,6 @@ function newWorld(){
   $('seedTxt').textContent='SEED '+seed;
   drawMini();renderTree();
 }
-const NAMESPOOL=["Mira","Kai","Noor","Ravi","Lena","Arjun","Zara","Ivo","Tara","Omar","Esha","Leo","Sana","Dev","Ayla","Niko"];
 function newCharacter(name,gen,parent){
   const c={name,gen,age:0,max:60+Math.random()*30,energy:200,alive:true,cause:"",parent,children:[]};
   if(parent)parent.children.push(c);line.push(c);cur=c;updHud();renderTree();return c;
@@ -449,7 +448,7 @@ function haveChild(){
   if(cur.energy<100){toast("Not enough energy!");return}
   cur.energy-=100;
   const parent=cur;parent.alive=false;parent.cause="Replaced by offspring";
-  const nm=NAMESPOOL[(line.length-1)%NAMESPOOL.length];
+  const nm="Child"; // same as the game: create_offspring("Child")
   newCharacter(nm,parent.gen+1,parent);
   toast("Your baby is born. Now playing "+nm+", Gen "+cur.gen);
 }
