@@ -59,7 +59,6 @@ git clone https://github.com/Senvor/EvoGen.git
 
 - **Godot 4** - game engine
 - **GDScript** - player movement, animation and the Character resource
-- **godot_super-wakatime** - editor plugin that tracks coding time for Hackatime
 
 ## Project Structure
 
