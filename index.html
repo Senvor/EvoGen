@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10140f">
+<title>EvoGen - Evolution &amp; Genesis</title>
+<meta name="description" content="EvoGen is a top-down pixel game made in Godot by Senvor. Every run builds a new 200x150 world. Live one life, have a child, and carry the bloodline on.">
+<link rel="canonical" href="https://evogen.senvor.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EvoGen">
+<meta property="og:url" content="https://evogen.senvor.dev/">
+<meta property="og:title" content="EvoGen - Evolution &amp; Genesis">
+<meta property="og:description" content="A new world every run. One life at a time. Keep the bloodline alive.">
+<meta property="og:image" content="https://raw.githubusercontent.com/Senvor/EvoGen/main/site/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="EvoGen: a pixel-art character standing in a generated tile world">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABiElEQVR42u2Wv0rDUBTGf6kOQjfBSbAFh0xaKS6CLqGbiy8gWGwD9g18gu4FI6RRu9Q3cCtdKjhUpLVTBqEUnITO3eJgE22TltzbhCL02+7Nuec75zt/CKywZCgSb5wofYoG4JSaB2TUNF27711m1DQAXbuPoXWE/Coy5PMgGkTiv/SAL/ugEsioEFqBIOkNrYOhdSaCmWU7C+sysrkZ2jUdAFUzKTXFiIVLcHqVAeDptgvgkbtQL0wApuyUSKfAJd7aPQw0+Pp49QKR3DHzA7BrujNsmc44GGfYMn1nu6Y7IZbVYmM4bJmh7iJfRGFJNk/00L6FV3H2+IhGOR/4MXf9wNvzi5BfqRKcP96EuottD7iEuf1tABrvn9KdnRDtgVnyAzTKebcZ450CX+3HSsStgD/jBaSXnoLL6q+6o96Ajb2dCYO7ohL/FPzFqDdY6P3Sf0hEAihMZ16vpKhXUkEqFKLeA57DtfssAMmfYxEg2T6r0g58Y0XVhAVJha2oSmDFQb7CCgDfe8iTo94c8JcAAAAASUVORK5CYII=">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#10140f;--panel:#182016;--panel2:#1f2a1c;--line:#2c3a28;--txt:#eef3e8;--dim:#9aa892;--grass:#6aa84f;--acc:#9be15d;--wood:#a06a3c;--sand:#e8cf8f;--water:#3f7fc2;--fire:#f08a24;--brick:#9b3b32}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.game:focus{outline:none}.game:focus-visible{outline:2px solid var(--acc);outline-offset:6px}
+.pix{font-family:"Press Start 2P",monospace;letter-spacing:.02em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+canvas{image-rendering:pixelated;image-rendering:crisp-edges}
+nav{position:sticky;top:0;z-index:20;background:rgba(16,20,15,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;height:60px}
+nav .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:13px}
+nav .sp{flex:1}
+nav a.l{color:var(--dim);text-decoration:none;font-size:14px;font-weight:600}
+nav a.l:hover{color:var(--txt)}
+@media(max-width:620px){nav a.l.h{display:none}}
+.face{width:32px;height:32px;background:url(player.png) 0 -32px/192px 320px;image-rendering:pixelated}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:8px;text-decoration:none;font-weight:800;font-size:15px;border:0;cursor:pointer;font-family:inherit;transition:transform .12s,box-shadow .12s}
+.btn.p{background:var(--acc);color:#14260a;box-shadow:0 5px 0 #5b8f2e}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 7px 0 #5b8f2e}
+.btn.p:active{transform:translateY(3px);box-shadow:0 2px 0 #5b8f2e}
+.btn.s{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}
+.btn.s:hover{border-color:var(--acc);color:var(--acc)}
+/* hero */
+.hero{padding:44px 0 30px}
+.hero h1{font-size:clamp(28px,6.5vw,56px);line-height:1.2;text-shadow:4px 4px 0 #233a17}
+.hero h1 span{color:var(--acc)}
+.hero .tag{color:var(--dim);font-size:18px;max-width:620px;margin:14px 0 22px}
+@media(min-width:701px){.game{max-height:max(380px,min(72vh,calc(100vh - 300px)))}}
+.game{position:relative;border:4px solid #000;border-radius:6px;box-shadow:0 0 0 4px var(--line),0 20px 60px rgba(0,0,0,.5);background:#000;overflow:hidden;aspect-ratio:16/9;max-height:72vh;width:100%}
+.game canvas{display:block;width:100%;height:100%}
+.hud{position:absolute;top:12px;left:12px;font-size:11px;line-height:2;color:#fff;text-shadow:2px 2px 0 #000;pointer-events:none}
+.hud .bar{width:140px;height:8px;background:rgba(0,0,0,.5);border:2px solid #000;margin:2px 0 4px}
+.hud .bar i{display:block;height:100%;background:var(--fire)}
+.hud .bar.e i{background:var(--acc)}
+.seed{position:absolute;top:24px;right:66px;font-size:9px;color:#fff;text-shadow:2px 2px 0 #000;opacity:.8;pointer-events:none}
+.toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(0,0,0,.75);border:2px solid #000;padding:8px 12px;font-size:10px;color:#fff;white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(10,14,9,.62);text-align:center;padding:20px;cursor:pointer}
+.overlay h3{font-size:clamp(12px,2.4vw,18px);line-height:1.6}
+.overlay p{color:#d9e3d0;font-size:15px;max-width:460px}
+.overlay[hidden]{display:none}
+#over{cursor:default}
+.gbtn{display:grid;place-items:center;background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.35);border-radius:8px;color:#fff;font-size:12px;user-select:none;-webkit-user-select:none;touch-action:none}
+.gbtn{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));right:18px;width:76px;height:76px;border-radius:50%;display:none;font-size:16px;flex-direction:column;gap:4px;align-content:center}
+.gbtn small{font-size:8px;opacity:.85}
+.gbtn:active{background:rgba(155,225,93,.55);transform:scale(.94)}
+.joy{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(0,0,0,.28);pointer-events:none;opacity:.55;transition:opacity .15s}
+.joy.on{opacity:1}
+.joy b{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);font:600 12px system-ui,sans-serif;color:#fff;text-shadow:1px 1px 0 #000,0 0 6px #000;white-space:nowrap;animation:joyp 1.6s ease-in-out infinite}
+.joy.on b,.joy.used b{display:none}
+@keyframes joyp{50%{opacity:.45}}
+.joy i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid #000}
+.joy{display:none}
+.touch .gbtn{display:grid}.touch .joy{display:block}
+.touch .game:not(.live) .joy,.touch .game:not(.live) .gbtn{display:none}
+.touch .game.live{touch-action:none}
+.fsbtn{position:absolute;top:8px;right:8px;width:46px;height:46px;display:grid;place-items:center;background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.35);border-radius:8px;color:#fff;font-size:18px;cursor:pointer;z-index:3}
+.touch .seed{display:none}
+.fsbtn:hover{background:rgba(0,0,0,.65);border-color:var(--acc)}
+.game:fullscreen .fsbtn,.game:-webkit-full-screen .fsbtn{top:calc(8px + env(safe-area-inset-top))}
+.game:fullscreen{aspect-ratio:auto;max-height:none;height:100%;border:0;border-radius:0;box-shadow:none}
+.game:-webkit-full-screen{aspect-ratio:auto;max-height:none;height:100%;border:0;border-radius:0}
+.tonly{display:none}.touch .tonly{display:revert}.touch .konly{display:none}
+button,a,.gbtn{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.pin .ic{display:none}
+.kgroup{display:contents}.touch .kgroup{display:none}
+.under{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+.under .hint{color:var(--dim);font-size:14px;flex:1;min-width:220px}
+kbd{font-family:"Press Start 2P",monospace;font-size:10px;background:var(--panel2);border:1px solid var(--line);border-bottom-width:3px;border-radius:5px;padding:3px 6px;color:var(--txt)}
+/* sections */
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(15px,2.8vw,21px);margin-bottom:10px;color:var(--acc);line-height:1.5;text-wrap:balance}
+.lede{color:var(--dim);max-width:680px;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h3{font-size:16px;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+.card p{color:var(--dim);font-size:14px}
+.tile{width:32px;height:32px;flex:none;background:url(tiles.png) 0 0/128px 128px;image-rendering:pixelated;border:2px solid #000}
+/* world */
+.worldbox{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.mapwrap{position:relative;border:4px solid #000;border-radius:6px;box-shadow:0 0 0 4px var(--line);background:#000}
+.mapwrap canvas{display:block;width:100%;height:auto}
+.pin{position:absolute;transform:translate(-50%,-100%);font-size:8px;line-height:1;color:#fff;background:rgba(0,0,0,.72);border:1px solid #000;padding:4px 5px;white-space:nowrap;pointer-events:none}
+.pin::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-3px;border:3px solid transparent;border-top-color:rgba(0,0,0,.72)}
+.you{background:var(--acc);color:#14260a}
+.pin.pl{transform:translate(-6px,-100%)}.pin.pl::after{left:6px;margin-left:-3px}
+.pin.pr{transform:translate(calc(-100% + 6px),-100%)}.pin.pr::after{left:auto;right:3px;margin-left:0}
+.pin.pb{transform:translate(-50%,6px)}.pin.pb.pl{transform:translate(-6px,6px)}.pin.pb.pr{transform:translate(calc(-100% + 6px),6px)}
+.pin.pb::after{bottom:auto;top:-7px;border-top-color:transparent;border-bottom-color:rgba(0,0,0,.72)}
+.you.pb::after{border-bottom-color:var(--acc)}.you::after{border-top-color:var(--acc)}.you.pb::after{border-top-color:transparent}
+.places{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:999px){.places{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.place{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:14px;line-height:1.5}
+.place b{display:block;font-size:14px}
+.place span{color:var(--dim);font-size:13px;display:block;margin-top:2px}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:22px}
+.legend div{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px}
+.legend small{color:var(--dim);display:block;font-size:11px}
+@media(min-width:900px){.legend{grid-template-columns:repeat(8,minmax(0,1fr))}.legend div{flex-direction:column;text-align:center;gap:6px;padding:10px 6px}}
+/* bloodline */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:26px}
+@media(min-width:1000px){.rules{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:701px) and (max-width:999px){.rules{grid-template-columns:repeat(6,1fr)}.rule{grid-column:span 2}.rule:nth-child(n+4){grid-column:span 3}}
+.rule{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;padding:14px}
+.rule .n{font-size:18px;color:var(--acc)}
+.rule p{color:var(--dim);font-size:14px;margin-top:6px}
+.tree{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 14px}
+.gen{flex:none;width:150px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center;position:relative}
+.gen.alive{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.gen .face{margin:0 auto 6px;width:48px;height:48px;background-size:288px 480px;background-position:0 -48px}
+.gen.dead .face{filter:grayscale(1) brightness(.7)}
+.gen b{font-size:9px;color:var(--acc)}
+.gen div.nm{font-weight:800;margin-top:4px}
+.gen small{display:block;color:var(--dim);font-size:12px}
+.treehint{color:var(--dim);font-size:14px}
+h3.sub{font-size:12px;line-height:1.6;margin-bottom:12px}
+pre.sheet{background:#0b0e0a;border:1px solid var(--line);border-radius:10px;padding:18px;overflow-x:auto;font-size:13px;line-height:1.7;color:#cfe3c0}
+pre.sheet .k{color:var(--acc)}pre.sheet .c{color:#6f7f67}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+/* controls */
+.ctl{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:940px){.ctl{grid-template-columns:1fr;gap:18px}.kbw{text-align:center}.kbcap{justify-content:center}}
+.kbw{container-type:inline-size;min-width:0}
+.kb{--u:min(44px,calc((100cqw - 4px) / 12.6));--g:calc(var(--u)*.11);display:inline-flex;gap:calc(var(--u)*.5);align-items:flex-end;padding:calc(var(--u)*.26);background:linear-gradient(#141b12,#0d110c);border:1px solid var(--line);border-radius:calc(var(--u)*.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 14px 30px rgba(0,0,0,.45);position:relative;max-width:100%}
+.kb .blk{display:flex;flex-direction:column;gap:var(--g)}
+.kb .row{display:flex;gap:var(--g)}
+.kb .arrows{display:grid;grid-template-columns:repeat(3,var(--u));grid-auto-rows:var(--u);gap:var(--g)}
+.kb .arrows .up{grid-column:2;grid-row:1}.kb .arrows .k:not(.up){grid-row:2}
+.kb .blk{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - var(--u)*.8),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - var(--u)*.8),transparent)}
+.k{--w:1;width:calc(var(--u)*var(--w) + var(--g)*(var(--w) - 1));height:var(--u);display:grid;place-items:center;border-radius:calc(var(--u)*.14);background:#1a2217;border:1px solid #263222;border-bottom-width:calc(var(--u)*.09 + 1px);color:#55624f;font-size:calc(var(--u)*.2);line-height:1;user-select:none;-webkit-user-select:none;transition:transform .07s,border-width .07s,background .15s,color .15s,box-shadow .15s;white-space:nowrap;overflow:hidden}
+.k small{font-size:calc(var(--u)*.16);letter-spacing:0}
+.k.use{background:#25331f;border-color:#3d5a2e;color:var(--txt);cursor:pointer;font-size:calc(var(--u)*.3)}
+.k.use[data-grp=walk]{border-color:#4f7a37;box-shadow:inset 0 0 0 1px rgba(155,225,93,.18)}
+.k.use[data-grp=child]{background:#33301b;border-color:#8a7a3c;color:var(--sand)}
+.k.demo{background:#1d2a2f;border-color:#35525e;color:#a9d3e6;font-size:calc(var(--u)*.26)}
+.k.on,.k.down{transform:translateY(calc(var(--u)*.06));border-bottom-width:1px}
+.k.hot{background:#2f4a22;border-color:var(--acc);color:#fff;box-shadow:0 0 0 1px var(--acc),0 0 calc(var(--u)*.4) rgba(155,225,93,.45)}
+.k.hot[data-grp=child]{background:#4a4220;border-color:var(--sand);box-shadow:0 0 0 1px var(--sand),0 0 calc(var(--u)*.4) rgba(232,207,143,.45)}
+.k.hot.demo{background:#22404c;border-color:#7cc4e4;box-shadow:0 0 0 1px #7cc4e4,0 0 calc(var(--u)*.4) rgba(124,196,228,.4)}
+.k.down:not(.use){background:#263022;color:var(--dim)}
+.kbcap{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--dim)}
+.kbcap i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.kbcap .cg{background:#4f7a37}.kbcap .cs{background:#8a7a3c}.kbcap .cb{background:#35525e}
+.klist{list-style:none;display:flex;flex-direction:column;gap:8px}
+.klist li{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:8px;padding:12px 14px;cursor:default;transition:border-color .15s,background .15s,transform .15s}
+.klist li[data-grp]{cursor:pointer}
+.klist li.hot{background:var(--panel2);border-color:var(--acc);box-shadow:0 0 18px rgba(155,225,93,.12)}
+.klist li[data-grp=walk]{border-left-color:#4f7a37}.klist li[data-grp=child]{border-left-color:#8a7a3c}.klist li[data-grp=arrows],.klist li[data-grp=start]{border-left-color:#35525e}
+.klist li[data-grp=child].hot{border-color:var(--sand)}.klist li[data-grp=arrows].hot,.klist li[data-grp=start].hot{border-color:#7cc4e4}
+.klist .ks{display:flex;gap:4px;flex-wrap:wrap}
+.klist li.tonly{display:none}.touch .klist li.tonly{display:grid;order:-1}.klist .ks .joyico,.klist .ks .gico{margin-left:6px}
+.klist kbd{font-size:9px;padding:4px 6px}
+.klist b{display:block;font-size:15px}
+.klist p{color:var(--dim);font-size:13.5px;line-height:1.5}
+.klist .tag{display:inline-block;font:700 10px/1 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:3px 6px;border-radius:4px;margin-left:6px;vertical-align:2px;background:#1d2a2f;color:#a9d3e6}
+.klist .tag.g{background:#22311c;color:var(--acc)}
+.joyico{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.35);display:grid;place-items:center;background:rgba(0,0,0,.35)}.joyico::after{content:"";width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.75)}
+.gico{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.35);display:grid;place-items:center;background:rgba(0,0,0,.45);font-size:11px;color:#fff}
+@media(max-width:700px){.klist kbd{font-size:8px;padding:3px 4px}.klist li{grid-template-columns:84px 1fr;gap:10px;padding:10px 12px}.klist b{font-size:14px}.klist p{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.k,.klist li{transition:none}}
+/* devlog */
+.log{display:flex;flex-direction:column;gap:8px}
+.entry{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none}
+.entry:hover{border-color:var(--acc)}
+.dot{width:10px;height:10px;background:var(--acc);margin-top:7px}
+.entry h4{font-size:15px;font-weight:600}
+.entry p{color:var(--dim);font-size:13px;white-space:pre-line;margin-top:2px}
+.entry time{color:var(--dim);font-size:12px;white-space:nowrap}
+.entry code{font-size:11px;color:var(--sand)}
+.skel{height:58px;border-radius:10px;background:var(--panel)}
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.next div{background:var(--panel);border:1px dashed var(--line);border-radius:10px;padding:14px;font-size:14px;color:var(--dim)}
+.next b{color:var(--txt);display:block}
+@media(min-width:821px){.next{grid-template-columns:1fr}}
+@media(max-width:700px){
+ .wrap{padding:0 14px}
+ nav .wrap{height:52px}
+ .hero{padding:22px 0 18px}
+ .hero .tag{font-size:16px;margin:10px 0 16px}
+ .game{aspect-ratio:3/4;max-height:70vh;max-height:70svh;border-width:3px;box-shadow:0 0 0 3px var(--line),0 12px 30px rgba(0,0,0,.5)}
+ .hud{top:10px;left:10px;font-size:10px;line-height:1.9}
+ .hud .bar{width:92px;height:6px;border-width:1px}
+ .toast{font:600 14px/1.45 system-ui,sans-serif;padding:8px 12px;bottom:auto;top:42%;white-space:normal;width:max-content;max-width:86%;text-align:center}
+ .overlay p{font-size:14px}
+ .under{gap:10px}
+ .under .btn{flex:1 1 140px;justify-content:center;padding:14px 12px}
+ .under .hint{flex-basis:100%;font-size:13px}
+ section{padding:44px 0}
+ .lede{margin-bottom:20px;font-size:15px}
+ .pin{font-size:13px;padding:2px 3px;font-family:system-ui,sans-serif}
+ .pin .nm{display:none}.pin .ic{display:inline}
+ .you{font:700 11px system-ui,sans-serif;padding:2px 4px}
+ .places{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ .place{padding:8px 10px;font-size:13px}.place b{font-size:13px}.place span{font-size:12px;line-height:1.45;display:block}
+ .legend{grid-template-columns:repeat(2,1fr);gap:6px}
+ .rules{grid-template-columns:1fr 1fr;gap:8px}
+ .rule{padding:12px}.rule .n{font-size:13px}.rule p{font-size:13px}
+ .rule:last-child{grid-column:1/-1}
+ .gen{width:118px;padding:10px}
+ pre.sheet{font-size:12px;padding:14px}
+ .entry{grid-template-columns:auto 1fr;padding:12px}
+ .entry time{grid-column:2;margin-top:-6px}
+}
+@media(max-width:380px){.places{grid-template-columns:1fr}}
+@media(max-width:360px){.under .btn{flex-basis:100%}}
+footer{padding:36px 0;border-top:1px solid var(--line);color:var(--dim);font-size:14px;text-align:center}
+footer a:hover{color:var(--acc)}
+</style>
+</head>
+<body>
+<nav id="top"><div class="wrap">
+  <a class="logo pix" href="#top" aria-label="EvoGen, back to top"><span class="face"></span>EvoGen</a>
+  <div class="sp"></div>
+  <a class="l h" href="#world">World</a>
+  <a class="l h" href="#bloodline">Bloodline</a>
+  <a class="l h" href="#devlog">Devlog</a>
+  <a class="l" href="https://github.com/Senvor/EvoGen">GitHub</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <h1 class="pix">Evo<span>Gen</span></h1>
+  <p class="tag">A new world every run. One life at a time. Have a child before you grow old, or the bloodline ends with you.</p>
+
+  <div class="game" id="game">
+    <canvas id="view"></canvas>
+    <div class="hud pix" id="hud">
+      <div id="hName">Alex</div>
+      <div id="hGen">Gen 1</div>
+      <div id="hAge">Age 0</div>
+      <div class="bar"><i id="hAgeBar" style="width:0"></i></div>
+      <div id="hEnergy">Energy 200</div>
+      <div class="bar e"><i id="hEnergyBar" style="width:100%"></i></div>
+    </div>
+    <div class="seed pix" id="seedTxt"></div>
+    <div class="toast pix" id="toast"></div>
+    <div class="joy" id="joy"><b>Drag to walk</b><i id="knob"></i></div>
+    <div class="gbtn pix" id="gbtn">G<small>CHILD</small></div>
+    <button class="fsbtn" id="fsbtn" aria-label="Full screen" title="Full screen">⛶</button>
+    <div class="overlay" id="start" role="button" aria-label="Play the demo">
+      <h3 class="pix"><span class="konly">Click</span><span class="tonly">Tap</span> to play the demo</h3>
+      <p>This is the real EvoGen world generator and bloodline rules, running in your browser. <span class="konly"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> to walk, <kbd>G</kbd> to have a child.</span><span class="tonly">Drag anywhere on the left to walk, tap <kbd>G</kbd> to have a child.</span></p>
+    </div>
+    <div class="overlay" id="over" hidden>
+      <h3 class="pix">Bloodline ended</h3>
+      <p id="overTxt"></p>
+      <button class="btn p" id="again">New world</button>
+    </div>
+  </div>
+
+  <div class="under">
+    <a class="btn p" href="play/">▶ Play the full build</a>
+    <button class="btn s" id="reroll">⟳ New world</button>
+    <div class="hint">Every run rolls a fresh 200×150 map. Your character ages one year every second and lives 60 to 90 years.</div>
+  </div>
+</div></header>
+
+<section id="world"><div class="wrap">
+  <h2 class="pix">A world built from scratch, every run</h2>
+  <p class="lede">EvoGen doesn't ship a map. It grows one each time you start: a lake fed by a river from the north, forests, a south-east mountain range with caves, a desert in the south-west, and roads joining every landmark to a central crossroads. This is the map of the world you're standing in right now.</p>
+  <div class="worldbox">
+    <div class="mapwrap" id="mapwrap"><canvas id="mini"></canvas></div>
+    <div class="places">
+      <div class="place"><b>🏠 Starting village</b><span>Five wooden huts, a crop field, a campfire and the main road. You spawn here.</span></div>
+      <div class="place"><b>🏰 The Keep</b><span>A walled stone fortress in the north-east with a great hall inside.</span></div>
+      <div class="place"><b>🏛 Ruins</b><span>Broken brick walls around a cracked stone floor.</span></div>
+      <div class="place"><b>🎣 Fishing village</b><span>Three huts on the lake's west shore, with a long bridge out over the water.</span></div>
+      <div class="place"><b>⛰ Caves</b><span>Tunnels carved into the mountains, opening into three big chambers.</span></div>
+      <div class="place"><b>🏜 Desert camp</b><span>Campfires around a small oasis in the sand.</span></div>
+      <div class="place"><b>🔥 Forest campsite</b><span>A lone campfire in a clearing in the western woods.</span></div>
+      <div class="place"><b>🗿 Standing stones</b><span>Eight rocks in a ring, out in the open grass.</span></div>
+    </div>
+  </div>
+  <div class="legend" id="legend"></div>
+</div></section>
+
+<section id="bloodline"><div class="wrap">
+  <h2 class="pix">You play a bloodline, not a hero</h2>
+  <p class="lede">Every character is mortal. The only way to keep going is to have a child and carry on as them. These are the rules running in the game today.</p>
+  <div class="rules">
+    <div class="rule"><div class="n pix">1 yr/s</div><p>Your character ages one year for every real second.</p></div>
+    <div class="rule"><div class="n pix">60–90</div><p>Each character is born with a hidden lifespan rolled between 60 and 90 years.</p></div>
+    <div class="rule"><div class="n pix">200</div><p>Everyone starts life with 200 energy.</p></div>
+    <div class="rule"><div class="n pix">-100</div><p>A child costs 100 energy. You take over as them, and the parent is marked "replaced by offspring".</p></div>
+    <div class="rule"><div class="n pix">Game over</div><p>Reach old age with no children and the bloodline ends.</p></div>
+  </div>
+  <h3 class="pix sub">Your family tree</h3>
+  <div class="tree" id="tree"></div>
+  <p class="treehint">It fills in as you play the demo above. <span class="konly">Press</span><span class="tonly">Tap</span> <kbd>G</kbd> to add a generation.</p>
+  <div class="two" style="margin-top:30px">
+    <div>
+      <h3 class="pix sub">Every character carries</h3>
+      <pre class="sheet"><span class="c"># character.gd</span>
+<span class="k">character_name</span>  "Alex"
+<span class="k">generation</span>      1
+<span class="k">age</span>             0.0
+<span class="k">max_lifespan</span>    60.0 – 90.0
+<span class="k">energy</span>          200
+<span class="k">traits</span>          {}
+<span class="k">major_events</span>    []
+<span class="k">is_alive</span>        true
+<span class="k">death_cause</span>     ""
+<span class="k">parent</span>          → Character
+<span class="k">children</span>        → [Character]</pre>
+    </div>
+    <div>
+      <h3 class="pix sub">Coming next</h3>
+      <div class="next">
+        <div><b>Traits</b>Already stored on every character. Next step: passing them down and letting them change how you play.</div>
+        <div><b>Major events</b>Each life keeps a list of what happened in it, ready to be written into the family history.</div>
+        <div><b>Real art</b>The tiles are placeholders for now. A proper tileset is on the way.</div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="controls"><div class="wrap">
+  <h2 class="pix">Controls</h2>
+  <p class="lede"><span class="konly">Press a key on your keyboard and watch it light up here, or hover a key to see what it does.</span><span class="tonly">Tap a key to see what it does. On your phone the demo has its own touch controls, listed below.</span></p>
+  <div class="ctl">
+    <div class="kbw">
+      <div class="kb" id="kb" aria-label="Keyboard showing the EvoGen controls"><div class="blk"><div class="row"><div class="k pix" data-code="Escape" aria-hidden="true" style="--w:1.25">Esc</div><div class="k pix" data-code="Digit1" aria-hidden="true">1</div><div class="k pix" data-code="Digit2" aria-hidden="true">2</div><div class="k pix" data-code="Digit3" aria-hidden="true">3</div><div class="k pix" data-code="Digit4" aria-hidden="true">4</div><div class="k pix" data-code="Digit5" aria-hidden="true">5</div><div class="k pix" data-code="Digit6" aria-hidden="true">6</div><div class="k pix" data-code="Digit7" aria-hidden="true" style="--w:.5"></div></div><div class="row"><div class="k pix" data-code="Tab" aria-hidden="true" style="--w:1.5"><small>Tab</small></div><div class="k pix" data-code="KeyQ" aria-hidden="true">Q</div><div class="k pix use" data-code="KeyW" data-grp="walk" tabindex="0" role="button" aria-label="W">W</div><div class="k pix" data-code="KeyE" aria-hidden="true">E</div><div class="k pix" data-code="KeyR" aria-hidden="true">R</div><div class="k pix" data-code="KeyT" aria-hidden="true">T</div><div class="k pix" data-code="KeyY" aria-hidden="true" style="--w:1.25">Y</div></div><div class="row"><div class="k pix" data-code="CapsLock" aria-hidden="true" style="--w:1.75"><small>Caps</small></div><div class="k pix use" data-code="KeyA" data-grp="walk" tabindex="0" role="button" aria-label="A">A</div><div class="k pix use" data-code="KeyS" data-grp="walk" tabindex="0" role="button" aria-label="S">S</div><div class="k pix use" data-code="KeyD" data-grp="walk" tabindex="0" role="button" aria-label="D">D</div><div class="k pix" data-code="KeyF" aria-hidden="true">F</div><div class="k pix use" data-code="KeyG" data-grp="child" tabindex="0" role="button" aria-label="G">G</div><div class="k pix" data-code="KeyH" aria-hidden="true">H</div></div><div class="row"><div class="k pix" data-code="ShiftLeft" aria-hidden="true" style="--w:2.25"><small>Shift</small></div><div class="k pix" data-code="KeyZ" aria-hidden="true">Z</div><div class="k pix" data-code="KeyX" aria-hidden="true">X</div><div class="k pix" data-code="KeyC" aria-hidden="true">C</div><div class="k pix" data-code="KeyV" aria-hidden="true">V</div><div class="k pix" data-code="KeyB" aria-hidden="true">B</div><div class="k pix" data-code="KeyN" aria-hidden="true" style="--w:.5"></div></div><div class="row"><div class="k pix" data-code="ControlLeft" aria-hidden="true" style="--w:1.25"><small>Ctrl</small></div><div class="k pix" data-code="AltLeft" aria-hidden="true" style="--w:1.25"><small>Alt</small></div><div class="k pix use demo" data-code="Space" data-grp="start" tabindex="0" role="button" aria-label="Space" style="--w:4.75"><small>Space</small></div><div class="k pix" data-code="AltRight" aria-hidden="true" style="--w:.5"></div></div></div><div class="arrows"><div class="k pix use demo up" data-code="ArrowUp" data-grp="arrows" tabindex="0" role="button" aria-label="▲">▲</div><div class="k pix use demo" data-code="ArrowLeft" data-grp="arrows" tabindex="0" role="button" aria-label="◀">◀</div><div class="k pix use demo" data-code="ArrowDown" data-grp="arrows" tabindex="0" role="button" aria-label="▼">▼</div><div class="k pix use demo" data-code="ArrowRight" data-grp="arrows" tabindex="0" role="button" aria-label="▶">▶</div></div></div>
+      <div class="kbcap"><span><i class="cg"></i>Walk</span><span><i class="cs"></i>Have a child</span><span><i class="cb"></i>Web demo only</span></div>
+    </div>
+    <ul class="klist" id="klist">
+      <li data-grp="walk"><span class="ks"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><div><b>Walk<span class="tag g">Game</span></b><p>Eight directions, with idle and run animations facing up, down, left and right.</p></div></li>
+      <li data-grp="child"><span class="ks"><kbd>G</kbd></span><div><b>Have a child<span class="tag g">Game</span></b><p>Moves you to the next generation. A test key for now, until the real way to have a family lands.</p></div></li>
+      <li data-grp="arrows"><span class="ks"><kbd>▲</kbd><kbd>◀</kbd><kbd>▼</kbd><kbd>▶</kbd></span><div><b>Walk, arrow keys<span class="tag">Demo</span></b><p>The demo on this page also takes the arrow keys. The game itself uses WASD.</p></div></li>
+      <li data-grp="start"><span class="ks"><kbd>Space</kbd><kbd>Enter</kbd></span><div><b>Start the demo<span class="tag">Demo</span></b><p>When the demo is selected, starts it. Clicking it works too.</p></div></li>
+      <li class="tonly"><span class="ks"><span class="joyico"></span></span><div><b>Drag to walk<span class="tag">Touch</span></b><p>Put a thumb down anywhere on the left of the demo and drag, in any direction.</p></div></li>
+      <li class="tonly"><span class="ks"><span class="gico pix">G</span></span><div><b>Tap G for a child<span class="tag">Touch</span></b><p>The round G button, bottom right of the demo. ⛶ goes full screen.</p></div></li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="devlog"><div class="wrap">
+  <h2 class="pix">Devlog</h2>
+  <p class="lede">Straight from the commit history. Every commit to main also rebuilds the web version.</p>
+  <div class="log" id="log"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+  <div style="margin-top:16px"><a class="btn s" href="https://github.com/Senvor/EvoGen/commits/main">All commits →</a></div>
+</div></section>
+
+<footer>Made by <a href="https://github.com/Senvor">Senvor</a> in Godot 4 · MIT licensed · <a href="play/">Play</a></footer>
+
+<script>
+(()=>{
+/* ---------- world generator: a port of scripts/map.gd ---------- */
+const W=200,H=150,T={GRASS:0,FLOWERS:1,PATH:2,SAND:3,WOOD_FLOOR:4,STONE_FLOOR:5,CAVE_FLOOR:6,BRIDGE:7,WATER:8,TREE:9,ROCK:10,BRICK:11,WOOD_WALL:12,BORDER:13,CROPS:14,CAMPFIRE:15};
+const NAMES=["Grass","Flowers","Path","Sand","Wood floor","Stone floor","Cave floor","Bridge","Water","Tree","Rock","Brick","Wood wall","Border","Crops","Campfire"];
+const SOLID=new Set([T.WATER,T.TREE,T.ROCK,T.BRICK,T.WOOD_WALL,T.BORDER,T.CAMPFIRE]);
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function generate(seed){
+  const R=mulberry(seed),rf=()=>R(),ri=(a,b)=>a+Math.floor(R()*(b-a+1));
+  const g=new Uint8Array(W*H);
+  const inb=(x,y)=>x>=0&&y>=0&&x<W&&y<H, at=(x,y)=>inb(x,y)?g[y*W+x]:T.BORDER, put=(x,y,t)=>{if(inb(x,y))g[y*W+x]=t};
+  const clr=(x0,y0,w,h,t)=>{for(let y=y0;y<y0+h;y++)for(let x=x0;x<x0+w;x++)put(x,y,t)};
+  function noise(freq){ // value noise, cubic, 2 octaves -> [-1,1]
+    const s=Math.floor(R()*1e9), hash=(x,y)=>{let h=(x*374761393+y*668265263+s)|0;h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967295*2-1};
+    const cub=(a,b,c,d,t)=>{const p=(d-c)-(a-b);return t*t*t*p+t*t*((a-b)-p)+t*(c-a)+b};
+    const one=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),fx=x-xi,fy=y-yi,r=[];for(let j=-1;j<3;j++)r.push(cub(hash(xi-1,yi+j),hash(xi,yi+j),hash(xi+1,yi+j),hash(xi+2,yi+j),fx));return Math.max(-1,Math.min(1,cub(r[0],r[1],r[2],r[3],fy)*0.6))};
+    return (x,y)=>(one(x*freq,y*freq)+one(x*freq*2+31.7,y*freq*2+17.3)*0.5)/1.5;
+  }
+  const hut=(x0,y0,w,h,door,wall=T.WOOD_WALL,fl=T.WOOD_FLOOR)=>{
+    for(let y=y0;y<y0+h;y++)for(let x=x0;x<x0+w;x++){const e=x==x0||x==x0+w-1||y==y0||y==y0+h-1;put(x,y,e?wall:fl)}
+    const mx=x0+Math.floor(w/2),my=y0+Math.floor(h/2);
+    if(door=="s"){put(mx,y0+h-1,fl);put(mx-1,y0+h-1,fl)} if(door=="n"){put(mx,y0,fl);put(mx-1,y0,fl)}
+    if(door=="e"){put(x0+w-1,my,fl);put(x0+w-1,my-1,fl)} if(door=="w"){put(x0,my,fl);put(x0,my-1,fl)}
+  };
+  const river=(pts,wd)=>{for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],steps=Math.floor(Math.max(Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1])))*2+1;
+    for(let j=0;j<=steps;j++){const px=a[0]+(b[0]-a[0])*j/steps,py=a[1]+(b[1]-a[1])*j/steps;for(let dy=-wd;dy<=wd;dy++)for(let dx=-wd;dx<=wd;dx++)if(dx*dx+dy*dy<=wd*wd)put(Math.trunc(px)+dx,Math.trunc(py)+dy,T.WATER)}}};
+  const road=(f,t,wd,tile)=>{let p=[f[0],f[1]];let guard=0;while((p[0]!=t[0]||p[1]!=t[1])&&guard++<5000){
+    if(p[0]!=t[0]&&(p[1]==t[1]||rf()<0.6))p[0]+=t[0]>p[0]?1:-1;else p[1]+=t[1]>p[1]?1:-1;
+    for(let dy=-wd;dy<=wd;dy++)for(let dx=-wd;dx<=wd;dx++){const c=at(p[0]+dx,p[1]+dy);if(c==T.WATER)put(p[0]+dx,p[1]+dy,T.BRIDGE);else if([T.TREE,T.ROCK,T.GRASS,T.FLOWERS,T.SAND].includes(c))put(p[0]+dx,p[1]+dy,tile)}}};
+  const carve=(s,steps)=>{let p=[s[0],s[1]];const st=[-1,0,1,1];for(let i=0;i<steps;i++){for(let dy=-1;dy<3;dy++)for(let dx=-1;dx<2;dx++){const qx=p[0]+dx,qy=p[1]+dy;if(qx>0&&qy>0&&qx<W-1&&qy<H-1)put(qx,qy,T.CAVE_FLOOR)}
+    p[0]=Math.min(W-4,Math.max(122,p[0]+st[Math.floor(rf()*4)]));p[1]=Math.min(H-5,Math.max(88,p[1]+st[Math.floor(rf()*4)]))}};
+  g.fill(T.GRASS);
+  const forest=noise(0.05),detail=noise(0.15);
+  const lake=[ri(100,140),ri(60,80)],lr=[ri(13,20),ri(9,14)];
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const d=((x-lake[0])/lr[0])**2+((y-lake[1])/lr[1])**2+detail(x,y)*0.25;if(d<1)put(x,y,T.WATER);else if(d<1.6)put(x,y,T.SAND)}
+  for(let y=85;y<H;y++)for(let x=120;x<W;x++){if((x-150)/45+(y-95)/45+forest(x+300,y+300)*0.8>0.55)put(x,y,T.ROCK)}
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(at(x,y)!=T.GRASS)continue;const f=(forest(x,y)+1)*0.5,inF=(y<45&&x>40)||(x<35&&y>60);
+    if(inF&&f>0.48&&rf()<0.7)put(x,y,T.TREE);else if(f>0.7&&rf()<0.35)put(x,y,T.TREE);else if((detail(x,y)+1)*0.5>0.72)put(x,y,T.FLOWERS)}
+  for(let y=110;y<H;y++)for(let x=0;x<70;x++){if([T.GRASS,T.FLOWERS,T.TREE].includes(at(x,y))&&forest(x+90,y+90)>-0.4)put(x,y,T.SAND)}
+  for(let i=0;i<60;i++){const px=ri(2,68),py=ri(112,H-3);if(at(px,py)==T.SAND)put(px,py,T.ROCK)}
+  const nx=ri(80,110);
+  river([[nx,0],[nx+3,20],[nx+(lake[0]-nx)*0.6,40],lake],2);
+  river([lake,[lake[0]+25,lake[1]-ri(-6,6)],[182,ri(60,80)],[W-1,ri(60,80)]],2);
+  const poi={};
+  clr(0,0,38,30,T.GRASS);
+  hut(6,2,7,6,"s");hut(16,2,8,6,"s");hut(27,3,7,7,"w");hut(6,16,8,7,"n");hut(18,18,6,6,"n");
+  clr(27,14,9,13,T.CROPS);for(let y=14;y<27;y++)put(26,y,T.PATH);
+  for(let x=0;x<37;x++){put(x,11,T.PATH);put(x,12,T.PATH)} put(14,13,T.CAMPFIRE);
+  poi.village=[20,11];
+  const r=[ri(45,60),ri(18,30)];clr(r[0]-2,r[1]-2,22,16,T.GRASS);
+  for(let x=r[0];x<r[0]+18;x++){if(rf()<0.75)put(x,r[1],T.BRICK);if(rf()<0.75)put(x,r[1]+11,T.BRICK)}
+  for(let y=r[1];y<r[1]+12;y++){if(rf()<0.75)put(r[0],y,T.BRICK);if(rf()<0.75)put(r[0]+17,y,T.BRICK)}
+  for(let y=r[1]+1;y<r[1]+11;y++)for(let x=r[0]+1;x<r[0]+17;x++)put(x,y,rf()<0.8?T.STONE_FLOOR:T.GRASS);
+  for(let i=0;i<10;i++)put(ri(r[0]+2,r[0]+15),ri(r[1]+2,r[1]+9),T.BRICK);
+  clr(r[0]+8,r[1]+10,2,2,T.STONE_FLOOR);poi.ruins=[r[0]+9,r[1]+13];
+  const k=[ri(145,165),ri(8,16)];clr(k[0]-3,k[1]-3,34,30,T.GRASS);
+  for(let y=k[1];y<k[1]+24;y++)for(let x=k[0];x<k[0]+28;x++){const e=[k[0],k[0]+1,k[0]+26,k[0]+27].includes(x)||[k[1],k[1]+1,k[1]+22,k[1]+23].includes(y);put(x,y,e?T.BRICK:T.STONE_FLOOR)}
+  clr(k[0]+12,k[1]+22,4,2,T.STONE_FLOOR);hut(k[0]+8,k[1]+5,12,8,"s",T.BRICK,T.WOOD_FLOOR);poi.keep=[k[0]+14,k[1]+26];
+  const fx=Math.trunc(lake[0]-lr[0])-30,fy=Math.trunc(lake[1])+6;
+  for(const h of [[fx+2,fy],[fx+10,fy+6],[fx,fy+10]]){clr(h[0]-1,h[1]-1,9,8,T.GRASS);hut(h[0],h[1],7,6,"n")}
+  for(let x=fx+18;x<Math.trunc(lake[0]-lr[0])+4;x++){put(x,lake[1],T.BRIDGE);put(x,lake[1]+1,T.BRIDGE)}
+  poi.fishing=[fx+8,fy-2];
+  for(let i=0;i<4;i++)carve([ri(130,180),ri(95,140)],180);
+  const ch=[[160,115],[178,135],[145,130]];
+  for(const c of ch)for(let y=c[1]-4;y<c[1]+5;y++)for(let x=c[0]-6;x<c[0]+7;x++)if((x-c[0])**2/36+(y-c[1])**2/16<1)put(x,y,T.CAVE_FLOOR);
+  poi.cave=[128,96];road(poi.cave,ch[2],1,T.CAVE_FLOOR);
+  const d=[ri(20,45),ri(120,132)];clr(d[0]-2,d[1],16,10,T.SAND);clr(d[0],d[1]+3,4,4,T.WATER);
+  for(const c of [[8,2],[10,6],[6,8]])put(d[0]+c[0],d[1]+c[1],T.CAMPFIRE);poi.desert=[d[0]+6,d[1]-1];
+  const fc=[ri(8,22),ri(70,95)];clr(fc[0]-5,fc[1]-4,12,10,T.GRASS);put(fc[0],fc[1],T.CAMPFIRE);poi.forest_camp=[fc[0],fc[1]-5];
+  const st=[ri(65,85),ri(45,60)];for(let a=0;a<8;a++)put(Math.trunc(st[0]+9*Math.cos(a*Math.PI/4)),Math.trunc(st[1]+9*Math.sin(a*Math.PI/4)),T.ROCK);poi.stones=[st[0],st[1]+9];
+  const hub=[60,60];clr(hub[0]-3,hub[1]-3,7,7,T.PATH);
+  for(const key in poi)road(hub,poi[key],1,T.PATH);
+  road(poi.keep,[k[0]+14,k[1]+23],1,T.STONE_FLOOR);
+  const s=[2,7];for(let y=s[1]-1;y<s[1]+4;y++)for(let x=s[0]-1;x<s[0]+3;x++)if(SOLID.has(at(x,y)))put(x,y,T.GRASS);
+  for(let x=0;x<W;x++){put(x,0,T.BORDER);put(x,H-1,T.BORDER)}for(let y=0;y<H;y++){put(0,y,T.BORDER);put(W-1,y,T.BORDER)}
+  const labels={village:["Starting village",[20,8]],keep:["The Keep",[k[0]+14,k[1]+12]],ruins:["Ruins",[r[0]+9,r[1]+6]],fishing:["Fishing village",[fx+8,fy+6]],cave:["Caves",[160,112]],desert:["Desert camp",[d[0]+6,d[1]+4]],forest_camp:["Forest campsite",[fc[0],fc[1]]],stones:["Standing stones",[st[0],st[1]]],lake:["Lake",lake],hub:["Crossroads",hub]};
+  return {g,at,labels};
+}
+
+/* ---------- assets ---------- */
+const tilesImg=new Image(),playerImg=new Image();let loaded=0;
+tilesImg.src="tiles.png";playerImg.src="player.png";
+tilesImg.onload=playerImg.onload=()=>{if(++loaded==2)init()};
+const ROW={idle_down:32,idle_right:64,idle_up:96,run_down:128,run_right:160,run_up:192};
+
+/* ---------- legend ---------- */
+const lg=document.getElementById('legend');
+NAMES.forEach((n,i)=>{const el=document.createElement('div');el.innerHTML='<span class="tile" style="background-position:-'+(i%4)*32+'px -'+Math.floor(i/4)*32+'px"></span><span>'+n+(SOLID.has(i)?'<small>blocks you</small>':'<small>walkable</small>')+'</span>';lg.appendChild(el)});
+
+/* ---------- state ---------- */
+const view=document.getElementById('view'),ctx=view.getContext('2d');
+const mini=document.getElementById('mini'),mctx=mini.getContext('2d'),mapwrap=document.getElementById('mapwrap');
+const $=id=>document.getElementById(id);
+let world,mapCanvas,seed,player,line,cur,running=false,over=false,last=0,keys={},joyV={x:0,y:0},tileCols=[],visible=true;
+const TS=16;
+
+function newWorld(){
+  seed=Math.floor(Math.random()*2147483646)+1;
+  world=generate(seed);
+  mapCanvas=document.createElement('canvas');mapCanvas.width=W*TS;mapCanvas.height=H*TS;
+  const m=mapCanvas.getContext('2d');m.imageSmoothingEnabled=false;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const t=world.g[y*W+x];m.drawImage(tilesImg,(t%4)*TS,Math.floor(t/4)*TS,TS,TS,x*TS,y*TS,TS,TS)}
+  player={x:2.5*TS+8,y:7.5*TS+8,dir:'right',flip:false,moving:false,t:0};
+  line=[];cur=null;newCharacter("Alex",1,null);
+  over=false;$('over').hidden=true;
+  $('seedTxt').textContent='SEED '+seed;
+  drawMini();renderTree();
+}
+function newCharacter(name,gen,parent){
+  const c={name,gen,age:0,max:60+Math.random()*30,energy:200,alive:true,cause:"",parent,children:[]};
+  if(parent)parent.children.push(c);line.push(c);cur=c;updHud();renderTree();return c;
+}
+function haveChild(){
+  if(!running||over||!cur.alive)return;
+  if(cur.energy<100){toast("Not enough energy!");return}
+  cur.energy-=100;
+  const parent=cur;parent.alive=false;parent.cause="Replaced by offspring";
+  const nm="Child"; // same as the game: create_offspring("Child")
+  newCharacter(nm,parent.gen+1,parent);
+  toast("Your baby is born. Now playing "+nm+", Gen "+cur.gen);
+}
+let toastT;function toast(s){const t=$('toast');t.textContent=s;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2200)}
+function updHud(){
+  $('hName').textContent=cur.name;$('hGen').textContent='Gen '+cur.gen;$('hAge').textContent='Age '+Math.floor(cur.age);
+  $('hEnergy').textContent='Energy '+cur.energy;$('hAgeBar').style.width=Math.min(100,cur.age/90*100)+'%';$('hEnergyBar').style.width=(cur.energy/200*100)+'%';
+}
+function renderTree(){
+  const tr=$('tree');tr.innerHTML='';
+  line.forEach((c,i)=>{const el=document.createElement('div');el.className='gen '+(c.alive?'alive':'dead');
+    el.innerHTML='<div class="face"></div><b class="pix">GEN '+c.gen+'</b><div class="nm">'+c.name+'</div><small>'+(c.alive?'alive, age '+Math.floor(c.age):(c.cause=="old age"?'died of old age at '+Math.floor(c.age):'passed it on at '+Math.floor(c.age)))+'</small>';
+    tr.appendChild(el)});
+}
+
+/* ---------- minimap ---------- */
+function drawMini(){
+  const s=8;mini.width=W*s;mini.height=H*s;mctx.imageSmoothingEnabled=false; // 8px a tile: an exact half of the 16px tiles, sharp when shown big
+  mctx.drawImage(mapCanvas,0,0,W*TS,H*TS,0,0,W*s,H*s);
+  mapwrap.querySelectorAll('.pin').forEach(p=>p.remove());
+  const IC={village:'🏠',keep:'🏰',ruins:'🏛',fishing:'🎣',cave:'⛰',desert:'🏜',forest_camp:'🔥',stones:'🗿',lake:'💧',hub:'✚'};
+  for(const k in world.labels){const [n,p]=world.labels[k];const el=document.createElement('div');el.className='pin pix';el.innerHTML='<span class="ic">'+(IC[k]||'•')+'</span><span class="nm">'+n+'</span>';el.title=n;el.style.left=(p[0]/W*100)+'%';el.style.top=(p[1]/H*100)+'%';mapwrap.appendChild(el)}
+  const you=document.createElement('div');you.className='pin pix you';you.id='youPin';you.textContent='YOU';you.title='You are here';mapwrap.appendChild(you);movePin();
+  requestAnimationFrame(fixPins);
+}
+function fixPins(){ // keep labels inside the map and off each other
+  const box=mapwrap.getBoundingClientRect();if(!box.width)return;const yp=$('youPin');const placed=yp?[yp.getBoundingClientRect()]:[];
+  mapwrap.querySelectorAll('.pin:not(.you)').forEach(el=>{
+    el.classList.remove('pl','pr');el.style.marginTop='';
+    let r=el.getBoundingClientRect();
+    if(r.left<box.left+2)el.classList.add('pl');else if(r.right>box.right-2)el.classList.add('pr');
+    for(let i=0;i<6;i++){r=el.getBoundingClientRect();
+      const hit=placed.find(q=>r.left<q.right&&r.right>q.left&&r.top<q.bottom&&r.bottom>q.top);if(!hit)break;
+      const up=r.top-(r.bottom-hit.top)-2>box.top;el.style.marginTop=(parseFloat(el.style.marginTop||0)+(up?-(r.bottom-hit.top)-2:(hit.bottom-r.top)+2))+'px'}
+    r=el.getBoundingClientRect();if(r.top<box.top)el.style.marginTop=(parseFloat(el.style.marginTop||0)+box.top-r.top+1)+'px';
+    placed.push(el.getBoundingClientRect())});
+}
+addEventListener('resize',()=>requestAnimationFrame(fixPins));
+function movePin(){const y=$('youPin');if(!y)return;const fx=player.x/TS/W,fy=(player.y-6)/TS/H;y.style.left=(fx*100)+'%';y.style.top=(fy*100)+'%';
+  y.classList.toggle('pl',fx<0.06);y.classList.toggle('pr',fx>0.94);y.classList.toggle('pb',fy<0.08)}
+
+/* ---------- movement & render ---------- */
+function blocked(px,py){ // feet hitbox
+  const hw=6,top=py-2,bot=py+7;
+  for(const [x,y] of [[px-hw,top],[px+hw,top],[px-hw,bot],[px+hw,bot]]){if(SOLID.has(world.at(Math.floor(x/TS),Math.floor(y/TS))))return true}
+  return false;
+}
+function step(dt){
+  let dx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joyV.x;
+  let dy=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0)+joyV.y;
+  const len=Math.hypot(dx,dy);player.moving=len>0.15;
+  if(player.moving){const mag=Math.min(1,len);dx/=len;dy/=len;const sp=200/3*dt*mag; // game speed 200px/s at 3x scale
+    if(Math.abs(dx)>=Math.abs(dy)*0.5&&Math.abs(dx)>0.2){player.dir='right';player.flip=dx<0}else player.dir=dy<0?'up':'down';
+    const nx=player.x+dx*sp,ny=player.y+dy*sp;
+    if(!blocked(nx,player.y))player.x=nx;if(!blocked(player.x,ny))player.y=ny;}
+  player.t+=dt;
+  if(cur.alive){const before=Math.floor(cur.age);cur.age+=dt;if(Math.floor(cur.age)!=before){updHud();renderTree()}
+    if(cur.age>=cur.max){cur.alive=false;cur.cause="old age";over=true;renderTree();
+      $('overTxt').textContent=cur.name+' (Gen '+cur.gen+') died of old age at '+Math.floor(cur.age)+' with no children. Your line lasted '+line.length+' generation'+(line.length>1?'s':'')+'.';$('over').hidden=false}}
+}
+function render(){
+  const cw=view.clientWidth,chh=view.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1);
+  if(view.width!=Math.round(cw*dpr)){view.width=Math.round(cw*dpr);view.height=Math.round(chh*dpr)}
+  const scale=Math.max(2,Math.round(Math.min(view.width,view.height)/(16*10)));
+  const vw=view.width/scale,vh=view.height/scale;
+  let cx=Math.max(0,Math.min(W*TS-vw,player.x-vw/2)),cy=Math.max(0,Math.min(H*TS-vh,player.y-vh/2));
+  ctx.imageSmoothingEnabled=false;ctx.fillStyle='#000';ctx.fillRect(0,0,view.width,view.height);
+  ctx.drawImage(mapCanvas,cx,cy,vw,vh,0,0,view.width,view.height);
+  const anim=(player.moving?'run_':'idle_')+player.dir,frame=Math.floor(player.t*5)%6;
+  const sx=frame*32,sy=ROW[anim],px=Math.round((player.x-cx-16)*scale),py=Math.round((player.y-cy-24)*scale);
+  ctx.save();if(player.flip){ctx.translate(px+32*scale,py);ctx.scale(-1,1);ctx.drawImage(playerImg,sx,sy,32,32,0,0,32*scale,32*scale)}else ctx.drawImage(playerImg,sx,sy,32,32,px,py,32*scale,32*scale);ctx.restore();
+  if(over){ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(0,0,view.width,view.height)}
+}
+let rendered=false;
+function loop(ts){const dt=Math.min(0.05,(ts-last)/1000||0);last=ts;
+  if(visible&&!document.hidden){if(running&&!over)step(dt);if(running||!rendered){render();rendered=true}if(running)movePin()}
+  requestAnimationFrame(loop)}
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{visible=es[0].isIntersecting}).observe(document.getElementById('game'));
+addEventListener('resize',()=>{rendered=false});
+
+function init(){newWorld();rendered=false;requestAnimationFrame(loop)}
+function go(){$('start').hidden=true;running=true;$('game').classList.add('live');$('game').focus({preventScroll:true})}
+$('start').onclick=go;
+$('again').onclick=e=>{e.stopPropagation();newWorld();running=true;rendered=false};
+$('reroll').onclick=()=>{newWorld();rendered=false;if(!running)go();document.getElementById('game').scrollIntoView({behavior:'smooth',block:'center'})};
+$('game').tabIndex=0;
+const gameKeys=['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','g'];
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();
+  if(!running){if((k=='enter'||k==' ')&&document.activeElement===$('game')){e.preventDefault();go()}return}
+  if(gameKeys.includes(k)&&inView()){e.preventDefault()}
+  keys[k]=true;if(k=='g'&&!e.repeat&&inView())haveChild();});
+addEventListener('keyup',e=>{const k=e.key.toLowerCase();keys[k]=false});
+function inView(){const r=$('game').getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}
+let isTouch=matchMedia('(pointer:coarse), (any-pointer:coarse)').matches||'ontouchstart' in window;
+if(isTouch)document.documentElement.classList.add('touch');
+// a touchscreen laptop with a mouse: switch on the touch controls the first time a finger lands
+addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!isTouch){isTouch=true;document.documentElement.classList.add('touch');joyHome()}},{capture:true});
+/* floating joystick: thumb down anywhere on the left 60% of the game */
+const game=$('game'),joy=$('joy'),knob=$('knob');let joyId=null,jx=0,jy=0;
+function joyHome(){const r=game.getBoundingClientRect();joy.style.left='78px';joy.style.top=(r.height-78)+'px';knob.style.transform='';joy.classList.remove('on')}
+joyHome();addEventListener('resize',joyHome);document.addEventListener('fullscreenchange',()=>{rendered=false;setTimeout(joyHome,60)});
+game.addEventListener('pointerdown',e=>{
+  if(!isTouch||!running||over||joyId!==null||e.target.closest('.gbtn,.fsbtn,.overlay'))return;
+  const r=game.getBoundingClientRect();if(e.clientX-r.left>r.width*0.6)return;
+  e.preventDefault();joyId=e.pointerId;game.setPointerCapture(e.pointerId);
+  joy.classList.add('used');jx=e.clientX-r.left;jy=e.clientY-r.top;joy.style.left=jx+'px';joy.style.top=jy+'px';joy.classList.add('on');});
+game.addEventListener('pointermove',e=>{if(e.pointerId!==joyId)return;e.preventDefault();
+  const r=game.getBoundingClientRect();let dx=e.clientX-r.left-jx,dy=e.clientY-r.top-jy;const d=Math.hypot(dx,dy),max=48;
+  if(d>max){dx*=max/d;dy*=max/d}knob.style.transform='translate('+dx+'px,'+dy+'px)';joyV.x=dx/max;joyV.y=dy/max;});
+function joyEnd(e){if(e.pointerId!==joyId)return;joyId=null;joyV.x=joyV.y=0;joyHome()}
+['pointerup','pointercancel','lostpointercapture'].forEach(ev=>game.addEventListener(ev,joyEnd));
+$('gbtn').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const n=line.length;haveChild();if(line.length>n&&navigator.vibrate)navigator.vibrate(30)});
+game.addEventListener('contextmenu',e=>{if(isTouch)e.preventDefault()});
+$('fsbtn').addEventListener('click',e=>{e.stopPropagation();
+  const fs=document.fullscreenElement||document.webkitFullscreenElement;
+  if(fs){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}
+  else{const rq=game.requestFullscreen||game.webkitRequestFullscreen;if(rq)rq.call(game);if(!running)go()}});
+
+/* ---------- controls keyboard: hover/focus sync + live key sync (never preventDefault) ---------- */
+(()=>{const kb=$('kb'),list=$('klist');if(!kb||!list)return;
+  const keyEls=[...kb.querySelectorAll('.k[data-code]')],rows=[...list.querySelectorAll('li[data-grp]')];
+  const byCode={};keyEls.forEach(el=>byCode[el.dataset.code]=el);
+  let hoverGrp=null,pinned=null;const held=new Set();
+  function paint(){const live=new Set();held.forEach(c=>{const g=byCode[c]&&byCode[c].dataset.grp;g&&live.add(g)});
+    const act=hoverGrp||pinned;
+    keyEls.forEach(el=>{const g=el.dataset.grp;el.classList.toggle('hot',!!g&&(g===act||live.has(g)));el.classList.toggle('down',held.has(el.dataset.code))});
+    rows.forEach(r=>r.classList.toggle('hot',r.dataset.grp===act||live.has(r.dataset.grp)))}
+  const set=g=>{hoverGrp=g;paint()};
+  [...keyEls.filter(e=>e.dataset.grp),...rows].forEach(el=>{
+    el.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')set(el.dataset.grp)});
+    el.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')set(null)});
+    el.addEventListener('focus',()=>set(el.dataset.grp));el.addEventListener('blur',()=>set(null));
+    el.addEventListener('click',()=>{pinned=pinned===el.dataset.grp?null:el.dataset.grp;paint()});});
+  rows.forEach(r=>r.tabIndex=0);
+  // map a key event to a visual key: physical code first (the game reads physical keys), then the typed key
+  const alias={Enter:'Space',NumpadEnter:'Space',ShiftRight:'ShiftLeft',ControlRight:'ControlLeft'};
+  function codeOf(e){if(byCode[e.code])return e.code;if(alias[e.code])return alias[e.code];const k=(e.key||'').toLowerCase();
+    if(k.length===1&&k>='a'&&k<='z')return'Key'+k.toUpperCase();if(k===' ')return'Space';if(k==='enter')return'Space';
+    const m={arrowup:'ArrowUp',arrowdown:'ArrowDown',arrowleft:'ArrowLeft',arrowright:'ArrowRight',escape:'Escape'};return m[k]||null}
+  addEventListener('keydown',e=>{const c=codeOf(e);if(c&&byCode[c]&&!held.has(c)){held.add(c);paint()}},{passive:true});
+  addEventListener('keyup',e=>{const c=codeOf(e);if(c&&held.delete(c))paint()},{passive:true});
+  addEventListener('blur',()=>{if(held.size){held.clear();paint()}});
+})();
+
+/* ---------- devlog ---------- */
+function ago(d){const s=(Date.now()-new Date(d))/1e3;for(const[n,w]of[[31536e3,'year'],[2592e3,'month'],[86400,'day'],[3600,'hour'],[60,'minute']]){const v=Math.floor(s/n);if(v>=1)return v+' '+w+(v>1?'s':'')+' ago'}return'just now'}
+function esc(t){return t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+fetch('https://api.github.com/repos/Senvor/EvoGen/commits?per_page=10').then(r=>r.ok?r.json():Promise.reject()).then(list=>{
+  const log=$('log');log.innerHTML='';
+  list.filter(c=>!/^Merge /.test(c.commit.message)).forEach(c=>{const [title,...rest]=c.commit.message.split('\n');const body=rest.join('\n').trim();
+    const a=document.createElement('a');a.className='entry';a.href=c.html_url;
+    a.innerHTML='<div class="dot"></div><div><h4>'+esc(title)+'</h4>'+(body?'<p>'+esc(body.slice(0,200))+'</p>':'')+'<code>'+c.sha.slice(0,7)+'</code></div><time datetime="'+c.commit.author.date+'">'+ago(c.commit.author.date)+'</time>';
+    log.appendChild(a)});
+}).catch(()=>{$('log').innerHTML='<p style="color:var(--dim)">Couldn\'t load the devlog right now. The full history is on GitHub.</p>'});
+})();
+</script>
+</body>
+</html>
