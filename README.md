@@ -8,6 +8,10 @@ A 2D game I'm making in Godot. Right now it's early days: a player you can walk 
 
 ![Hackatime](https://hackatime.hackclub.com/api/v1/badge/U0B4TE3MN1G/Senvor/EvoGen)
 
+**[Live Preview](https://evogen.senvor.dev)**
+
+[![EvoGen](site/og.png)](https://evogen.senvor.dev)
+
 </div>
 
 ---
@@ -62,17 +66,20 @@ git clone https://github.com/Senvor/EvoGen.git
 ```
 EvoGen/
 ├── scenes/
-│   └── main.tscn             # main scene: tile map + player
+│   ├── main.tscn             # main scene: tile map + player
+│   └── hud.tscn              # on-screen character info
 ├── scripts/
 │   ├── main.gd               # starts the bloodline
 │   ├── bloodline.gd          # bloodline: offspring and generations
 │   ├── player.gd             # WASD movement and animations
-│   └── character.gd          # Character resource (generations, traits, parent/children)
+│   ├── character.gd          # Character resource (generations, traits, parent/children)
+│   ├── map.gd                # builds a new 200x150 test world every run
+│   └── hud.gd                # shows the current character's name, generation, age and energy
 ├── sprites/
 │   └── Player.png            # player sprite sheet
 ├── tilesets/
-│   └── tile_placeholder.png  # temporary tiles
-├── addons/godot_super-wakatime/  # time tracking plugin
+│   └── evogen_test_tiles.png # temporary test tiles
+├── site/                     # website (evogen.senvor.dev)
 └── project.godot             # Godot project settings and input map
 ```
 
