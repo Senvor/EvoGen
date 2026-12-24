@@ -10,7 +10,7 @@ A 2D game I'm making in Godot. Right now it's early days: a player you can walk 
 
 **[Live Preview](https://evogen.senvor.dev)**
 
-[![EvoGen](site/og.png)](https://evogen.senvor.dev)
+<a href="https://evogen.senvor.dev"><img src="site/og.png" alt="EvoGen" width="800" /></a>
 
 </div>
 
