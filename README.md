@@ -22,6 +22,10 @@ A 2D game I'm making in Godot. Right now it's early days: a player you can walk 
 
 EvoGen (short for Evolution & Genesis) is a game I'm building in Godot. It's still early, so this README only covers what's actually in the project so far.
 
+## Why I Built It
+
+In most games, when you die you just respawn and nothing really changes. I wanted a game where death actually matters: you play as one character, they grow old, and if they have kids you carry on as the next generation. If your bloodline ends, that's it.
+
 ## What exists so far
 
 - **A walkable player** - a `CharacterBody2D` that moves with WASD at a fixed speed
@@ -81,6 +85,13 @@ EvoGen/
 ├── site/                     # website (evogen.senvor.dev)
 └── project.godot             # Godot project settings and input map
 ```
+
+## What I Learned
+
+- Getting started with Godot and GDScript
+- Tile maps and directional player animations
+- Using custom Resources to store a character's data, like age, traits, parents and children
+- Building a simple aging and bloodline system that passes play to the next generation
 
 ## License
 
