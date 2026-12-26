@@ -4,7 +4,7 @@
 
 **Evolution & Genesis Game**
 
-A 2D game I'm making in Godot. Right now it's early days: a player you can walk around a tile map, plus the start of a character system built around generations.
+A 2D game I'm making in Godot. You play a whole bloodline: explore, collect energy, have a baby before you grow old, then carry on as them.
 
 ![Hackatime](https://hackatime.hackclub.com/api/v1/badge/U0B4TE3MN1G/Senvor/EvoGen)
 
@@ -16,11 +16,11 @@ A 2D game I'm making in Godot. Right now it's early days: a player you can walk 
 
 ---
 
-> **Status: in progress.** It's early days. There's a walkable player and a tile map so far, and the generations system is just getting started.
+> **Status: v1.** The full loop works: explore, collect energy, have a baby, carry on as them. The tiles and the BioTech site still use placeholder art.
 
 ## What is it?
 
-EvoGen (short for Evolution & Genesis) is a game I'm building in Godot. It's still early, so this README only covers what's actually in the project so far.
+EvoGen (short for Evolution & Genesis) is a game I'm building in Godot.
 
 ## Why I Built It
 
@@ -30,10 +30,15 @@ In most games, when you die you just respawn and nothing really changes. I wante
 
 - **A walkable player** - a `CharacterBody2D` that moves with WASD at a fixed speed
 - **Directional animations** - idle and run animations for up, down and right (left just flips the right one), cut from a 32x32 sprite sheet
-- **A tile map** - a `TileMapLayer` using a temporary placeholder tileset
+- **A new world every run** - a 200x150 map with a village, ruins, caves, a desert and more to discover, using a temporary placeholder tileset
 - **A Character resource** - a data class for characters with a name, generation number, age, energy, traits, major events, alive/dead state with a cause of death, and links to a parent and children. The bloodline system uses it.
 - **A bloodline system** - starts a bloodline with a first character, makes offspring for 100 energy, and moves to the next generation
-- **A BioTech site** - walk up, press E and name your baby. It costs 100 energy and you carry on as the child
+- **A BioTech site** - walk up, press E, name your baby and pick a trait to boost. It costs 100 energy and you carry on as the child
+- **Energy** - regenerates slowly, and orbs around the world give 10 each
+- **Traits** - speed, long life and energy saver, passed down with a 20% chance of mutation
+- **Family tree** - every generation with its traits, life events and how it ended
+- **Game over** - dying of old age without a baby ends the bloodline
+- **Saving** - autosaves, with a start menu and a pause menu
 - **Crisp pixel art** - textures use nearest-neighbour filtering so sprites don't blur
 
 ## Controls
@@ -45,7 +50,8 @@ In most games, when you die you just respawn and nothing really changes. I wante
 | **S** | Move down |
 | **D** | Move right |
 | **E** | Use the BioTech site |
-| **Esc** | Close the menu |
+| **T** | Family tree |
+| **Esc** | Pause, or close a menu |
 
 ## Getting Started
 
@@ -72,15 +78,22 @@ git clone https://github.com/Senvor/EvoGen.git
 ```
 EvoGen/
 ├── scenes/
-│   ├── main.tscn             # main scene: tile map + player
-│   └── hud.tscn              # on-screen character info
-├── scripts/
-│   ├── main.gd               # starts the bloodline
-│   ├── bloodline.gd          # bloodline: offspring and generations
-│   ├── player.gd             # WASD movement and animations
-│   ├── character.gd          # Character resource (generations, traits, parent/children)
-│   ├── map.gd                # builds a new 200x150 test world every run
-│   └── hud.gd                # shows the current character's name, generation, age and energy
+│   ├── start_menu.tscn       # first screen: new bloodline or continue
+│   ├── main.tscn             # the game: tile map, player and all screens
+│   ├── hud.tscn              # on-screen character info and messages
+│   ├── biotech_site.tscn     # the zone you press E in
+│   ├── biotech_menu.tscn     # name your baby and pick a trait
+│   ├── energy_orb.tscn       # energy pickup
+│   ├── transition.tscn       # fade when you become the child
+│   └── family_tree.tscn, game_over.tscn, pause_menu.tscn
+├── scripts/                  # one script per scene above, plus:
+│   ├── bloodline.gd          # energy, aging, offspring and generations
+│   ├── character.gd          # Character resource (traits, events, parent/children)
+│   ├── traits.gd             # trait list, inheritance and mutation
+│   ├── orb_spawner.gd        # keeps energy orbs around the world
+│   ├── save_game.gd          # reads and writes the save file
+│   ├── map.gd                # builds a new 200x150 world every run
+│   └── player.gd             # WASD movement and animations
 ├── sprites/
 │   └── Player.png            # player sprite sheet
 ├── tilesets/
