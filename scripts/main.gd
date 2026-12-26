@@ -48,14 +48,6 @@ func on_create_requested(baby_name: String) -> void:
 func on_biotech_menu_closed() -> void:
 	player.can_move = true
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("debug_new_generation"):
-		print("G pressed")
-		var child: Character = bloodline.create_offspring("Child")
-		if child == null:
-			return
-		bloodline.advance_generation(child)
-
 func setup_camera_limits() -> void:
 	var used: Rect2i = tile_map.get_used_rect()
 	var tile_size := Vector2(tile_map.tile_set.tile_size)
