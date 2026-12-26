@@ -4,7 +4,7 @@
 
 **Evolution & Genesis Game**
 
-A 2D game I'm making in Godot. You play a whole bloodline: explore, collect energy, have a baby before you grow old, then carry on as them.
+A 2D pixel-art game made in Godot. You play a whole bloodline: explore, collect energy, have a baby before you grow old, then carry on as them.
 
 ![Hackatime](https://hackatime.hackclub.com/api/v1/badge/U0B4TE3MN1G/Senvor/EvoGen)
 
@@ -16,17 +16,17 @@ A 2D game I'm making in Godot. You play a whole bloodline: explore, collect ener
 
 ---
 
-> **Status: v1.** The full loop works: explore, collect energy, have a baby, carry on as them. The tiles and the BioTech site still use placeholder art.
+> **v1 is out.** Play it in your browser at **[evogen.senvor.dev](https://evogen.senvor.dev)**, or run it in Godot (see below). The tiles and the BioTech site still use placeholder art.
 
 ## What is it?
 
-EvoGen (short for Evolution & Genesis) is a game I'm building in Godot.
+EvoGen (short for Evolution & Genesis) is a top-down game made in Godot. You don't play one hero, you play a family line. Each character ages, collects energy and has to have a baby at a BioTech site before they die of old age. Then you carry on as the child, who inherits their parent's traits, sometimes with a mutation. Every run makes a new world, and the family tree keeps track of every life. If a character dies without a child, the bloodline ends.
 
 ## Why I Built It
 
 In most games, when you die you just respawn and nothing really changes. I wanted a game where death actually matters: you play as one character, they grow old, and if they have kids you carry on as the next generation. If your bloodline ends, that's it.
 
-## What exists so far
+## Features
 
 - **A walkable player** - a `CharacterBody2D` that moves with WASD at a fixed speed
 - **Directional animations** - idle and run animations for up, down and right (left just flips the right one), cut from a 32x32 sprite sheet
@@ -55,11 +55,17 @@ In most games, when you die you just respawn and nothing really changes. I wante
 
 ## Getting Started
 
-### Dependencies
+### Play in the browser
+
+No install needed: open **[evogen.senvor.dev](https://evogen.senvor.dev)**.
+
+### Run from source
+
+#### Dependencies
 
 - [Godot](https://godotengine.org/) 4.7 (the project uses the GL Compatibility renderer)
 
-### Running it
+#### Running it
 
 ```
 git clone https://github.com/Senvor/EvoGen.git
@@ -71,7 +77,8 @@ git clone https://github.com/Senvor/EvoGen.git
 ## Tech Stack
 
 - **Godot 4** - game engine
-- **GDScript** - player movement, animation and the Character resource
+- **GDScript** - all game logic: movement, bloodlines, traits, saving and menus
+- **HTML5 export** - the web build on evogen.senvor.dev
 
 ## Project Structure
 
@@ -108,6 +115,10 @@ EvoGen/
 - Tile maps and directional player animations
 - Using custom Resources to store a character's data, like age, traits, parents and children
 - Building a simple aging and bloodline system that passes play to the next generation
+- Trait inheritance with random mutation
+- Saving and loading game state to a file
+- Procedurally generating a new map every run
+- Menus, scene transitions and exporting a Godot game to the web
 
 ## License
 
