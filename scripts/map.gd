@@ -19,6 +19,13 @@ const SOLID := [T.WATER, T.TREE, T.ROCK, T.BRICK, T.WOOD_WALL, T.BORDER, T.CAMPF
 
 var rng := RandomNumberGenerator.new()
 var grid := PackedInt32Array()
+var places: Dictionary = {} # place name -> world position
+
+const PLACE_NAMES := {
+	"village": "the Village", "ruins": "the Ruins", "keep": "the Old Keep",
+	"fishing": "the Fishing Village", "cave": "the Caves", "desert": "the Desert Camp",
+	"forest_camp": "the Forest Camp", "stones": "the Standing Stones",
+}
 
 func generate_world() -> void:
 	if world_seed == 0:
@@ -79,6 +86,7 @@ func generate_world() -> void:
 	_river([lake, Vector2(lake.x + 25, lake.y - rng.randi_range(-6, 6)), Vector2(182, rng.randi_range(60, 80)), Vector2(MAP_W - 1, rng.randi_range(60, 80))], 2)
 
 	var poi := {}
+	places.clear()
 
 	# Starting village around spawn
 	var s := SPAWN_CELL - MAP_ORIGIN
@@ -169,6 +177,9 @@ func generate_world() -> void:
 	for key in poi:
 		_road(hub, poi[key], 1, T.PATH)
 	_road(poi["keep"], Vector2i(k.x + 14, k.y + 23), 1, T.STONE_FLOOR)
+
+	for key in poi:
+		places[PLACE_NAMES[key]] = to_global(map_to_local(poi[key] + MAP_ORIGIN))
 
 	# Keep spawn clear
 	for y in range(s.y - 1, s.y + 4):

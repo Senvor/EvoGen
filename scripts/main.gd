@@ -9,21 +9,30 @@ extends Node2D
 @onready var biotech_menu: CanvasLayer = $BioTechMenu
 @onready var orb_spawner: Node2D = $OrbSpawner
 
+const DISCOVER_DISTANCE: float = 330.0
+
 func _ready() -> void:
 	tile_map.generate_world()
 	setup_camera_limits()
 	orb_spawner.spawn_orbs(tile_map.get_reachable_spots())
-	bloodline.start_new_bloodline()
+	bloodline.start_new_bloodline("Alex")
 	player.character = bloodline.current_character
 	hud.show_character(bloodline.current_character)
 	bloodline.energy_changed.connect(hud.set_energy)
 	bloodline.generation_changed.connect(on_generation_changed)
 	bloodline.age_changed.connect(hud.set_age)
+	bloodline.event_logged.connect(hud.show_toast)
 	bloodline.bloodline_ended.connect(on_bloodline_ended)
 	orb_spawner.orb_collected.connect(bloodline.add_energy)
 	biotech_site.interacted.connect(on_biotech_interacted)
 	biotech_menu.create_requested.connect(on_create_requested)
 	biotech_menu.closed.connect(on_biotech_menu_closed)
+
+func _physics_process(_delta: float) -> void:
+	hud.set_site_offset(biotech_site.position - player.position)
+	for place: String in tile_map.places:
+		if player.position.distance_to(tile_map.places[place]) < DISCOVER_DISTANCE:
+			bloodline.discover(place)
 
 func on_generation_changed(new_character: Character) -> void:
 	player.character = new_character

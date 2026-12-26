@@ -14,6 +14,7 @@ const MAX_LIFESPAN: float = 90.00
 @export var traits: Dictionary = {}
 @export var mutation: String = ""
 @export var major_events: Array[String] = []
+@export var discoveries: Array[String] = []
 
 var parent: Character = null
 var children: Array[Character] = []
