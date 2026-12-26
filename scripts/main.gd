@@ -7,6 +7,8 @@ extends Node2D
 @onready var tile_map: TileMapLayer = $TileMapLayer
 @onready var biotech_site: Area2D = $BioTechSite
 @onready var biotech_menu: CanvasLayer = $BioTechMenu
+@onready var transition: CanvasLayer = $Transition
+@onready var game_over: CanvasLayer = $GameOver
 @onready var orb_spawner: Node2D = $OrbSpawner
 
 const DISCOVER_DISTANCE: float = 330.0
@@ -27,6 +29,8 @@ func _ready() -> void:
 	biotech_site.interacted.connect(on_biotech_interacted)
 	biotech_menu.create_requested.connect(on_create_requested)
 	biotech_menu.closed.connect(on_biotech_menu_closed)
+	game_over.restart_requested.connect(on_restart_requested)
+	transition.play("You are %s" % bloodline.current_character.character_name)
 
 func _physics_process(_delta: float) -> void:
 	hud.set_site_offset(biotech_site.position - player.position)
@@ -36,14 +40,17 @@ func _physics_process(_delta: float) -> void:
 
 func on_generation_changed(new_character: Character) -> void:
 	player.character = new_character
-	print("Now playing: ", new_character.character_name, " lifespan: ", new_character.max_lifespan)
 	hud.show_character(new_character)
+	transition.play("You are now %s\nGeneration %d" % [new_character.character_name, new_character.generation])
 
 func on_bloodline_ended(last_character: Character) -> void:
-	print("GAME OVER: ", last_character.character_name, " died of ", last_character.death_cause, " at age ", int(last_character.age))
 	biotech_menu.close()
 	biotech_site.disable()
 	player.can_move = false # after close(), which turns movement back on
+	game_over.open(last_character, bloodline.all_characters.size())
+
+func on_restart_requested() -> void:
+	get_tree().reload_current_scene()
 
 func on_biotech_interacted() -> void:
 	if biotech_menu.visible:

@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" path="res://scenes/biotech_site.tscn" id="11_site"]
 [ext_resource type="PackedScene" path="res://scenes/biotech_menu.tscn" id="12_menu"]
 [ext_resource type="Script" path="res://scripts/orb_spawner.gd" id="13_orbs"]
+[ext_resource type="PackedScene" path="res://scenes/transition.tscn" id="14_trans"]
+[ext_resource type="PackedScene" path="res://scenes/game_over.tscn" id="15_over"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_world"]
 texture = ExtResource("9_tiles")
@@ -369,3 +371,7 @@ position_smoothing_enabled = true
 [node name="HUD" parent="." instance=ExtResource("6_o6xl0")]
 
 [node name="BioTechMenu" parent="." instance=ExtResource("12_menu")]
+
+[node name="Transition" parent="." instance=ExtResource("14_trans")]
+
+[node name="GameOver" parent="." instance=ExtResource("15_over")]
