@@ -16,8 +16,6 @@ A 2D pixel-art game made in Godot. You play a whole bloodline: explore, collect 
 
 ---
 
-> **v1 is out.** Play it in your browser at **[evogen.senvor.dev](https://evogen.senvor.dev)**, or run it in Godot (see below). The tiles and the BioTech site still use placeholder art.
-
 ## What is it?
 
 EvoGen (short for Evolution & Genesis) is a top-down game made in Godot. You don't play one hero, you play a family line. Each character ages, collects energy and has to have a baby at a BioTech site before they die of old age. Then you carry on as the child, who inherits their parent's traits, sometimes with a mutation. Every run makes a new world, and the family tree keeps track of every life. If a character dies without a child, the bloodline ends.
