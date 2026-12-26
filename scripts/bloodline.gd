@@ -62,13 +62,15 @@ func log_event(text: String) -> void:
 	current_character.major_events.append("Age %d: %s" % [int(current_character.age), text])
 	event_logged.emit(text)
 
-# Returns false if this character already found the place
-func discover(place: String) -> bool:
-	if not current_character.is_alive or place in current_character.discoveries:
-		return false
+# Each place counts once per bloodline
+func discover(place: String) -> void:
+	if not current_character.is_alive:
+		return
+	for c in all_characters:
+		if place in c.discoveries:
+			return
 	current_character.discoveries.append(place)
 	log_event("Discovered %s" % place)
-	return true
 
 func add_energy(amount: int) -> void:
 	if not current_character.is_alive:
