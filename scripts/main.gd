@@ -19,6 +19,7 @@ func _ready() -> void:
 	bloodline.age_changed.connect(hud.set_age)
 	bloodline.bloodline_ended.connect(on_bloodline_ended)
 	biotech_site.interacted.connect(on_biotech_interacted)
+	biotech_menu.create_requested.connect(on_create_requested)
 	biotech_menu.closed.connect(on_biotech_menu_closed)
 
 func on_generation_changed(new_character: Character) -> void:
@@ -33,6 +34,14 @@ func on_bloodline_ended(last_character: Character) -> void:
 func on_biotech_interacted() -> void:
 	player.can_move = false
 	biotech_menu.open()
+
+func on_create_requested(baby_name: String) -> void:
+	var child: Character = bloodline.create_offspring(baby_name)
+	if child == null:
+		biotech_menu.show_message("Not enough Energy!")
+		return
+	biotech_menu.close()
+	bloodline.advance_generation(child)
 
 func on_biotech_menu_closed() -> void:
 	player.can_move = true
