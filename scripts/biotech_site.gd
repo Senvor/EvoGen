@@ -10,6 +10,11 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 
+# Used on game over, so the site stops reacting
+func disable() -> void:
+	set_process_unhandled_input(false)
+	prompt.hide()
+
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player:
 		player_in_range = true

@@ -29,7 +29,9 @@ func on_generation_changed(new_character: Character) -> void:
 
 func on_bloodline_ended(last_character: Character) -> void:
 	print("GAME OVER: ", last_character.character_name, " died of ", last_character.death_cause, " at age ", int(last_character.age))
-	player.set_physics_process(false)
+	biotech_menu.close()
+	biotech_site.disable()
+	player.can_move = false # after close(), which turns movement back on
 
 func on_biotech_interacted() -> void:
 	player.can_move = false
