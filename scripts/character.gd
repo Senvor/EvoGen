@@ -25,6 +25,29 @@ func _init(p_name: String = "", p_generation: int = 1, p_parent: Character = nul
 	parent = p_parent
 	max_lifespan = randf_range(MIN_LIFESPAN, MAX_LIFESPAN)
 
+# Everything except parent/children, which Bloodline links back by index
+func to_dict() -> Dictionary:
+	return {
+		"name": character_name, "generation": generation, "is_alive": is_alive,
+		"death_cause": death_cause, "age": age, "max_lifespan": max_lifespan,
+		"energy": energy, "traits": traits, "mutation": mutation,
+		"major_events": major_events, "discoveries": discoveries,
+	}
+
+static func from_dict(data: Dictionary) -> Character:
+	var c := Character.new(data["name"], int(data["generation"]))
+	c.is_alive = data["is_alive"]
+	c.death_cause = data["death_cause"]
+	c.age = data["age"]
+	c.max_lifespan = data["max_lifespan"]
+	c.energy = int(data["energy"])
+	for id: String in data["traits"]: # JSON turns ints into floats
+		c.traits[id] = int(data["traits"][id])
+	c.mutation = data["mutation"]
+	c.major_events.assign(data["major_events"])
+	c.discoveries.assign(data["discoveries"])
+	return c
+
 func get_trait(id: String) -> int:
 	return traits.get(id, 0)
 

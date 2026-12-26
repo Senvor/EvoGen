@@ -23,6 +23,24 @@ func start_new_bloodline(first_name: String) -> void:
 	all_characters.append(first_character)
 	log_event("Started the bloodline")
 
+func to_array() -> Array:
+	var result := []
+	for c in all_characters:
+		var data := c.to_dict()
+		data["parent"] = all_characters.find(c.parent)
+		result.append(data)
+	return result
+
+func load_from_array(saved: Array) -> void:
+	for data: Dictionary in saved:
+		var c := Character.from_dict(data)
+		var parent_index := int(data["parent"])
+		if parent_index >= 0:
+			c.parent = all_characters[parent_index]
+			c.parent.children.append(c)
+		all_characters.append(c)
+	current_character = all_characters.back()
+
 func create_offspring(p_name: String, picked_trait: String) -> Character:
 	if not current_character.is_alive:
 		return null

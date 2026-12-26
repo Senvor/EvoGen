@@ -10,15 +10,25 @@ extends Node2D
 @onready var transition: CanvasLayer = $Transition
 @onready var game_over: CanvasLayer = $GameOver
 @onready var family_tree: CanvasLayer = $FamilyTree
+@onready var pause_menu: CanvasLayer = $PauseMenu
+@onready var autosave_timer: Timer = $AutosaveTimer
 @onready var orb_spawner: Node2D = $OrbSpawner
 
 const DISCOVER_DISTANCE: float = 330.0
 
 func _ready() -> void:
+	var saved: Dictionary = SaveGame.read() if SaveGame.continue_saved else {}
+	if not saved.is_empty():
+		tile_map.world_seed = int(saved["world_seed"])
 	tile_map.generate_world()
 	setup_camera_limits()
 	orb_spawner.spawn_orbs(tile_map.get_reachable_spots())
-	bloodline.start_new_bloodline("Alex")
+	if saved.is_empty():
+		bloodline.start_new_bloodline(SaveGame.start_name)
+	else:
+		bloodline.load_from_array(saved["characters"])
+		player.position = Vector2(saved["player_x"], saved["player_y"])
+		camera.reset_smoothing()
 	player.character = bloodline.current_character
 	hud.show_character(bloodline.current_character)
 	bloodline.energy_changed.connect(hud.set_energy)
@@ -32,8 +42,14 @@ func _ready() -> void:
 	biotech_menu.closed.connect(on_biotech_menu_closed)
 	game_over.restart_requested.connect(on_restart_requested)
 	game_over.tree_requested.connect(open_family_tree)
+	game_over.menu_requested.connect(go_to_menu)
+	pause_menu.closed.connect(on_pause_menu_closed)
+	pause_menu.tree_requested.connect(open_family_tree)
+	pause_menu.menu_requested.connect(go_to_menu)
+	autosave_timer.timeout.connect(save_game)
 	family_tree.closed.connect(on_family_tree_closed)
 	transition.play("You are %s" % bloodline.current_character.character_name)
+	save_game()
 
 func _physics_process(_delta: float) -> void:
 	hud.set_site_offset(biotech_site.position - player.position)
@@ -47,6 +63,7 @@ func on_generation_changed(new_character: Character) -> void:
 	transition.play("You are now %s\nGeneration %d" % [new_character.character_name, new_character.generation])
 
 func on_bloodline_ended(last_character: Character) -> void:
+	SaveGame.delete()
 	biotech_menu.close()
 	biotech_site.disable()
 	player.can_move = false # after close(), which turns movement back on
@@ -57,16 +74,43 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("family_tree"):
 		open_family_tree()
+	elif event.is_action_pressed("ui_cancel"):
+		get_tree().paused = true
+		pause_menu.open()
+
+func on_pause_menu_closed() -> void:
+	get_tree().paused = false
 
 func open_family_tree() -> void:
 	get_tree().paused = true
 	family_tree.open(bloodline.all_characters)
 
 func on_family_tree_closed() -> void:
-	get_tree().paused = false
+	# Still paused if the tree was opened from the pause menu
+	get_tree().paused = pause_menu.visible
 
 func on_restart_requested() -> void:
+	SaveGame.continue_saved = false
 	get_tree().reload_current_scene()
+
+func save_game() -> void:
+	if not bloodline.current_character.is_alive:
+		return
+	SaveGame.write({
+		"world_seed": tile_map.world_seed,
+		"player_x": player.position.x,
+		"player_y": player.position.y,
+		"characters": bloodline.to_array(),
+	})
+
+func go_to_menu() -> void:
+	save_game()
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://scenes/start_menu.tscn")
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST and is_node_ready():
+		save_game()
 
 func on_biotech_interacted() -> void:
 	if biotech_menu.visible:
@@ -81,6 +125,7 @@ func on_create_requested(baby_name: String, picked_trait: String) -> void:
 		return
 	biotech_menu.close()
 	bloodline.advance_generation(child)
+	save_game()
 
 func on_biotech_menu_closed() -> void:
 	player.can_move = true

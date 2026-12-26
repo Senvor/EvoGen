@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" path="res://scenes/transition.tscn" id="14_trans"]
 [ext_resource type="PackedScene" path="res://scenes/game_over.tscn" id="15_over"]
 [ext_resource type="PackedScene" path="res://scenes/family_tree.tscn" id="16_tree"]
+[ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="17_pause"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_world"]
 texture = ExtResource("9_tiles")
@@ -369,6 +370,10 @@ shape = SubResource("RectangleShape2D_sugp2")
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=2110149416]
 position_smoothing_enabled = true
 
+[node name="AutosaveTimer" type="Timer" parent="."]
+wait_time = 10.0
+autostart = true
+
 [node name="HUD" parent="." instance=ExtResource("6_o6xl0")]
 
 [node name="BioTechMenu" parent="." instance=ExtResource("12_menu")]
@@ -376,5 +381,7 @@ position_smoothing_enabled = true
 [node name="Transition" parent="." instance=ExtResource("14_trans")]
 
 [node name="GameOver" parent="." instance=ExtResource("15_over")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("17_pause")]
 
 [node name="FamilyTree" parent="." instance=ExtResource("16_tree")]
