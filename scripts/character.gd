@@ -10,7 +10,7 @@ const MAX_LIFESPAN: float = 90.00
 @export var death_cause: String = ""
 @export var age: float = 0.0
 @export var max_lifespan: float = 0.0
-@export var energy: int = 200
+@export var energy: int = 0
 @export var traits: Dictionary = {}
 @export var major_events: Array[String] = []
 

@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://scripts/map.gd" id="10_map"]
 [ext_resource type="PackedScene" path="res://scenes/biotech_site.tscn" id="11_site"]
 [ext_resource type="PackedScene" path="res://scenes/biotech_menu.tscn" id="12_menu"]
+[ext_resource type="Script" path="res://scripts/orb_spawner.gd" id="13_orbs"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_world"]
 texture = ExtResource("9_tiles")
@@ -346,6 +347,9 @@ script = ExtResource("10_map")
 
 [node name="BioTechSite" parent="." instance=ExtResource("11_site")]
 position = Vector2(648, 406)
+
+[node name="OrbSpawner" type="Node2D" parent="."]
+script = ExtResource("13_orbs")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=292958272]
 position = Vector2(49, 330)

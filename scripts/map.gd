@@ -22,9 +22,8 @@ var grid := PackedInt32Array()
 
 func generate_world() -> void:
 	if world_seed == 0:
-		rng.randomize()
-	else:
-		rng.seed = world_seed
+		world_seed = randi_range(1, 999999999)
+	rng.seed = world_seed
 	print("World seed: ", rng.seed)
 	grid.resize(MAP_W * MAP_H)
 	grid.fill(T.GRASS)
@@ -188,6 +187,30 @@ func generate_world() -> void:
 	for y in MAP_H:
 		for x in MAP_W:
 			set_cell(MAP_ORIGIN + Vector2i(x, y), 0, ATLAS[grid[y * MAP_W + x]])
+
+# World positions of every spot the player can walk to from spawn.
+# The player is 1 tile wide and 2 tall, so the cell above has to be free too.
+func get_reachable_spots() -> PackedVector2Array:
+	var start := SPAWN_CELL - MAP_ORIGIN
+	var seen := PackedByteArray()
+	seen.resize(MAP_W * MAP_H)
+	seen[start.y * MAP_W + start.x] = 1
+	var queue: Array[Vector2i] = [start]
+	var spots := PackedVector2Array()
+	var i := 0
+	while i < queue.size():
+		var c := queue[i]
+		i += 1
+		spots.append(to_global(map_to_local(c + MAP_ORIGIN)))
+		for step: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+			var n := c + step
+			if _is_free(n) and _is_free(n + Vector2i.UP) and seen[n.y * MAP_W + n.x] == 0:
+				seen[n.y * MAP_W + n.x] = 1
+				queue.append(n)
+	return spots
+
+func _is_free(c: Vector2i) -> bool:
+	return not _cell_at(c.x, c.y) in SOLID
 
 func _make_noise(freq: float) -> FastNoiseLite:
 	var n := FastNoiseLite.new()

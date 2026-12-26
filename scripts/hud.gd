@@ -12,7 +12,7 @@ func show_character(c: Character) -> void:
 	set_energy(c.energy)
 
 func set_energy(value: int) -> void:
-	energy_label.text = "Energy %d" % value
+	energy_label.text = "Energy %d / %d" % [value, Bloodline.BABY_COST]
 
 func set_age(value: int) -> void:
 	age_label.text = "Age %d" % value
