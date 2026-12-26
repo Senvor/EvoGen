@@ -9,6 +9,7 @@ extends Node2D
 @onready var biotech_menu: CanvasLayer = $BioTechMenu
 @onready var transition: CanvasLayer = $Transition
 @onready var game_over: CanvasLayer = $GameOver
+@onready var family_tree: CanvasLayer = $FamilyTree
 @onready var orb_spawner: Node2D = $OrbSpawner
 
 const DISCOVER_DISTANCE: float = 330.0
@@ -30,6 +31,8 @@ func _ready() -> void:
 	biotech_menu.create_requested.connect(on_create_requested)
 	biotech_menu.closed.connect(on_biotech_menu_closed)
 	game_over.restart_requested.connect(on_restart_requested)
+	game_over.tree_requested.connect(open_family_tree)
+	family_tree.closed.connect(on_family_tree_closed)
 	transition.play("You are %s" % bloodline.current_character.character_name)
 
 func _physics_process(_delta: float) -> void:
@@ -48,6 +51,19 @@ func on_bloodline_ended(last_character: Character) -> void:
 	biotech_site.disable()
 	player.can_move = false # after close(), which turns movement back on
 	game_over.open(last_character, bloodline.all_characters.size())
+
+func _unhandled_input(event: InputEvent) -> void:
+	if biotech_menu.visible or game_over.visible:
+		return
+	if event.is_action_pressed("family_tree"):
+		open_family_tree()
+
+func open_family_tree() -> void:
+	get_tree().paused = true
+	family_tree.open(bloodline.all_characters)
+
+func on_family_tree_closed() -> void:
+	get_tree().paused = false
 
 func on_restart_requested() -> void:
 	get_tree().reload_current_scene()

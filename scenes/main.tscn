@@ -12,6 +12,7 @@
 [ext_resource type="Script" path="res://scripts/orb_spawner.gd" id="13_orbs"]
 [ext_resource type="PackedScene" path="res://scenes/transition.tscn" id="14_trans"]
 [ext_resource type="PackedScene" path="res://scenes/game_over.tscn" id="15_over"]
+[ext_resource type="PackedScene" path="res://scenes/family_tree.tscn" id="16_tree"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_world"]
 texture = ExtResource("9_tiles")
@@ -375,3 +376,5 @@ position_smoothing_enabled = true
 [node name="Transition" parent="." instance=ExtResource("14_trans")]
 
 [node name="GameOver" parent="." instance=ExtResource("15_over")]
+
+[node name="FamilyTree" parent="." instance=ExtResource("16_tree")]
