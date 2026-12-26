@@ -19,7 +19,7 @@ func process_movement() -> void:
 		direction = Input.get_vector("Left", "Right", "Up", "Down")
 
 	if direction != Vector2.ZERO:
-		velocity = direction * speed
+		velocity = direction * speed * (1.0 + Traits.bonus(character, "speed"))
 		last_direction = direction
 	else:
 		velocity = Vector2.ZERO

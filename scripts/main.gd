@@ -40,10 +40,10 @@ func on_biotech_interacted() -> void:
 	if biotech_menu.visible:
 		return
 	player.can_move = false
-	biotech_menu.open()
+	biotech_menu.open(bloodline.current_character)
 
-func on_create_requested(baby_name: String) -> void:
-	var child: Character = bloodline.create_offspring(baby_name)
+func on_create_requested(baby_name: String, picked_trait: String) -> void:
+	var child: Character = bloodline.create_offspring(baby_name, picked_trait)
 	if child == null:
 		biotech_menu.show_message("Not enough Energy!")
 		return

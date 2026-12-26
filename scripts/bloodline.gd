@@ -20,7 +20,7 @@ func start_new_bloodline() -> void:
 	current_character = first_character
 	all_characters.append(first_character)
 
-func create_offspring(p_name: String) -> Character:
+func create_offspring(p_name: String, picked_trait: String) -> Character:
 	if not current_character.is_alive:
 		return null
 	if current_character.energy < BABY_COST:
@@ -28,6 +28,10 @@ func create_offspring(p_name: String) -> Character:
 	else:
 		add_energy(-BABY_COST)
 		var child := Character.new(p_name, current_character.generation + 1, current_character)
+		var genes := Traits.inherit(current_character.traits, picked_trait)
+		child.traits = genes["traits"]
+		child.mutation = genes["mutation"]
+		child.max_lifespan += Traits.bonus(child, "long_life")
 		all_characters.append(child)
 		current_character.children.append(child)
 		return child
@@ -47,7 +51,7 @@ func advance_generation(new_character: Character) -> void:
 func _process(delta: float) -> void:
 	if current_character == null or not current_character.is_alive:
 		return
-	regen_timer += delta
+	regen_timer += delta * (1.0 + Traits.bonus(current_character, "energy_saver"))
 	if regen_timer >= regen_seconds:
 		regen_timer -= regen_seconds
 		add_energy(1)

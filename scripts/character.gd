@@ -12,6 +12,7 @@ const MAX_LIFESPAN: float = 90.00
 @export var max_lifespan: float = 0.0
 @export var energy: int = 0
 @export var traits: Dictionary = {}
+@export var mutation: String = ""
 @export var major_events: Array[String] = []
 
 var parent: Character = null
@@ -22,6 +23,9 @@ func _init(p_name: String = "", p_generation: int = 1, p_parent: Character = nul
 	generation = p_generation
 	parent = p_parent
 	max_lifespan = randf_range(MIN_LIFESPAN, MAX_LIFESPAN)
+
+func get_trait(id: String) -> int:
+	return traits.get(id, 0)
 
 func die(cause: String = "") -> void:
 	is_alive = false
