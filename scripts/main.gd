@@ -5,6 +5,8 @@ extends Node2D
 @onready var hud: CanvasLayer = $HUD
 @onready var camera: Camera2D = $Player/Camera2D
 @onready var tile_map: TileMapLayer = $TileMapLayer
+@onready var biotech_site: Area2D = $BioTechSite
+@onready var biotech_menu: CanvasLayer = $BioTechMenu
 
 func _ready() -> void:
 	tile_map.generate_world()
@@ -16,6 +18,8 @@ func _ready() -> void:
 	bloodline.generation_changed.connect(on_generation_changed)
 	bloodline.age_changed.connect(hud.set_age)
 	bloodline.bloodline_ended.connect(on_bloodline_ended)
+	biotech_site.interacted.connect(on_biotech_interacted)
+	biotech_menu.closed.connect(on_biotech_menu_closed)
 
 func on_generation_changed(new_character: Character) -> void:
 	player.character = new_character
@@ -25,6 +29,13 @@ func on_generation_changed(new_character: Character) -> void:
 func on_bloodline_ended(last_character: Character) -> void:
 	print("GAME OVER: ", last_character.character_name, " died of ", last_character.death_cause, " at age ", int(last_character.age))
 	player.set_physics_process(false)
+
+func on_biotech_interacted() -> void:
+	player.can_move = false
+	biotech_menu.open()
+
+func on_biotech_menu_closed() -> void:
+	player.can_move = true
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("debug_new_generation"):

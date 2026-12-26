@@ -3,6 +3,7 @@ extends CharacterBody2D
 
 var character: Character
 const speed = 200
+var can_move: bool = true
 var last_direction: Vector2 = Vector2.RIGHT
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
@@ -13,7 +14,9 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 func process_movement() -> void:
-	var direction := Input.get_vector("Left", "Right", "Up", "Down")
+	var direction := Vector2.ZERO
+	if can_move:
+		direction = Input.get_vector("Left", "Right", "Up", "Down")
 
 	if direction != Vector2.ZERO:
 		velocity = direction * speed
