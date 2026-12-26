@@ -34,6 +34,8 @@ func on_bloodline_ended(last_character: Character) -> void:
 	player.can_move = false # after close(), which turns movement back on
 
 func on_biotech_interacted() -> void:
+	if biotech_menu.visible:
+		return
 	player.can_move = false
 	biotech_menu.open()
 
