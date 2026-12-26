@@ -196,6 +196,7 @@ pre.sheet .k{color:var(--acc)}pre.sheet .c{color:#6f7f67}
 .skel{height:58px;border-radius:10px;background:var(--panel)}
 .next{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .next div{background:var(--panel);border:1px dashed var(--line);border-radius:10px;padding:14px;font-size:14px;color:var(--dim)}
+.next.have div{border-style:solid}
 .next b{color:var(--txt);display:block}
 @media(min-width:821px){.next{grid-template-columns:1fr}}
 @media(max-width:700px){
@@ -329,11 +330,14 @@ footer a:hover{color:var(--acc)}
 <span class="k">children</span>        → [Character]</pre>
     </div>
     <div>
-      <h3 class="pix sub">Coming next</h3>
+      <h3 class="pix sub">New in v1</h3>
+      <div class="next have">
+        <div><b>Traits</b>Your child inherits yours, you pick one to boost, and sometimes one mutates.</div>
+        <div><b>Major events</b>Every life keeps its own story. Press T in the game to read it in the family tree.</div>
+      </div>
+      <h3 class="pix sub" style="margin-top:22px">Coming next</h3>
       <div class="next">
-        <div><b>Traits</b>Already stored on every character. Next step: passing them down and letting them change how you play.</div>
-        <div><b>Major events</b>Each life keeps a list of what happened in it, ready to be written into the family history.</div>
-        <div><b>Real art</b>The tiles are placeholders for now. A proper tileset is on the way.</div>
+        <div><b>Real art</b>The tiles and the BioTech site are placeholders for now. A proper tileset is on the way.</div>
       </div>
     </div>
   </div>
