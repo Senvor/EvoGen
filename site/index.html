@@ -140,7 +140,7 @@ h2{font-size:clamp(15px,2.8vw,21px);margin-bottom:10px;color:var(--acc);line-hei
 .treehint{color:var(--dim);font-size:14px}
 h3.sub{font-size:12px;line-height:1.6;margin-bottom:12px}
 pre.sheet{background:#0b0e0a;border:1px solid var(--line);border-radius:10px;padding:18px;overflow-x:auto;font-size:13px;line-height:1.7;color:#cfe3c0}
-pre.sheet .k{color:var(--acc)}pre.sheet .c{color:#6f7f67}
+pre.sheet .kw{color:var(--acc)}pre.sheet .c{color:#6f7f67}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 @media(max-width:820px){.two{grid-template-columns:1fr}}
 /* controls */
@@ -306,8 +306,8 @@ footer a:hover{color:var(--acc)}
   <div class="rules">
     <div class="rule"><div class="n pix">1 yr/s</div><p>Your character ages one year for every real second.</p></div>
     <div class="rule"><div class="n pix">60–90</div><p>Each character is born with a hidden lifespan rolled between 60 and 90 years.</p></div>
-    <div class="rule"><div class="n pix">200</div><p>Everyone starts life with 200 energy.</p></div>
-    <div class="rule"><div class="n pix">-100</div><p>A child costs 100 energy. You take over as them, and the parent is marked "replaced by offspring".</p></div>
+    <div class="rule"><div class="n pix">+10</div><p>You start with 0 energy. It comes back slowly, and every orb you find gives you 10. The demo above starts you at 200.</p></div>
+    <div class="rule"><div class="n pix">-100</div><p>A child costs 100 energy. You take over as them, and the parent is marked "Passed on the legacy".</p></div>
     <div class="rule"><div class="n pix">Game over</div><p>Reach old age with no children and the bloodline ends.</p></div>
   </div>
   <h3 class="pix sub">Your family tree</h3>
@@ -317,17 +317,17 @@ footer a:hover{color:var(--acc)}
     <div>
       <h3 class="pix sub">Every character carries</h3>
       <pre class="sheet"><span class="c"># character.gd</span>
-<span class="k">character_name</span>  "Alex"
-<span class="k">generation</span>      1
-<span class="k">age</span>             0.0
-<span class="k">max_lifespan</span>    60.0 – 90.0
-<span class="k">energy</span>          200
-<span class="k">traits</span>          {}
-<span class="k">major_events</span>    []
-<span class="k">is_alive</span>        true
-<span class="k">death_cause</span>     ""
-<span class="k">parent</span>          → Character
-<span class="k">children</span>        → [Character]</pre>
+<span class="kw">character_name</span>  "Alex"
+<span class="kw">generation</span>      1
+<span class="kw">age</span>             0.0
+<span class="kw">max_lifespan</span>    60.0 – 90.0
+<span class="kw">energy</span>          0
+<span class="kw">traits</span>          {}
+<span class="kw">major_events</span>    []
+<span class="kw">is_alive</span>        true
+<span class="kw">death_cause</span>     ""
+<span class="kw">parent</span>          → Character
+<span class="kw">children</span>        → [Character]</pre>
     </div>
     <div>
       <h3 class="pix sub">New in v1</h3>
