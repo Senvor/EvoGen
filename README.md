@@ -18,11 +18,11 @@ A 2D pixel-art game made in Godot. You play a whole bloodline: explore, collect 
 
 ## What is it?
 
-EvoGen (short for Evolution & Genesis) is a top-down game made in Godot. You don't play one hero, you play a whole Family Line.
+EvoGen (short for Evolution & Genesis) is a top-down game made in Godot. You don't play one hero, you play a whole family line.
 
-Each character ages, collects Energy and has to have a baby at a BioTech site before they die of old age. Then you carry on as the child, who inherits their parent's Traits, sometimes with a mutation.
+Each character ages, collects energy and has to have a baby at a BioTech site before they die of old age. Then you carry on as the child, who inherits their parent's traits, sometimes with a mutation.
 
-Every run makes a new world, and the Family Tree keeps track of every life. If a character dies without a child, the Bloodline ends.
+Every run makes a new world, and the family tree keeps track of every life. If a character dies without a child, the bloodline ends.
 
 ## Why I Built It
 
@@ -30,18 +30,15 @@ In most games, when you die you just respawn and nothing really changes. I wante
 
 ## Features
 
-- **A walkable player**: a `CharacterBody2D` that moves with WASD at a fixed speed.
-- **Directional animations**: idle and run animations for up, down and right (left just flips the right one), cut from a 32x32 sprite sheet.
-- **A new world every run**: a 200x150 map with a village, ruins, caves, a desert and more to discover, using a temporary placeholder tileset.
-- **A Character resource**: a data class for characters with a name, generation number, age, energy, traits, major events, alive/dead state with a cause of death, and links to a parent and children. The bloodline system uses it.
-- **A bloodline system**: starts a bloodline with a first character, makes offspring for 100 energy, and moves to the next generation.
-- **A BioTech site**: walk up, press E, name your baby and pick a trait to boost. It costs 100 energy and you carry on as the child.
-- **Energy**: regenerates slowly, and orbs around the world give 10 each.
-- **Traits**: speed, long life and energy saver, passed down with a 20% chance of mutation.
+- **A whole bloodline**: each character ages, and you carry on as their child before they die of old age.
+- **BioTech sites**: walk up, press **E**, name your baby and pick a trait to boost. It costs 100 energy.
+- **Energy**: it regenerates slowly, and orbs around the world give 10 each.
+- **Traits**: Speed, Long life and Energy saver, passed down with a 20% chance of mutation.
+- **A new world every run**: a 200x150 map with a village, ruins, caves, a desert camp and more to find. The tiles are temporary placeholders for now.
 - **Family tree**: every generation with its traits, life events and how it ended.
-- **Game over**: dying of old age without a baby ends the bloodline.
-- **Saving**: autosaves, with a start menu and a pause menu.
-- **Crisp pixel art**: textures use nearest-neighbour filtering so sprites don't blur.
+- **Game over** when someone dies of old age without a baby.
+- **Saving**: it autosaves, with a start menu to continue and a pause menu.
+- **Crisp pixel art**: 32x32 sprites with nearest-neighbour filtering, so nothing blurs.
 
 ## Controls
 
@@ -75,7 +72,7 @@ git clone https://github.com/Senvor/EvoGen.git
 ### Running it
 
 1. Open Godot and **Import** the `project.godot` file from the cloned folder
-2. Press **F5** (or the Play button) to run the main scene
+2. Press **F5** (or the Play button). It starts at the start menu.
 
 ## Help
 
@@ -85,7 +82,7 @@ git clone https://github.com/Senvor/EvoGen.git
 
 ## Tech Stack
 
-- **Godot 4** - game engine
+- **Godot 4.7** - game engine
 - **GDScript** - all game logic: movement, bloodlines, traits, saving and menus
 - **HTML5 export** - the web build on evogen.senvor.dev
 - **GitHub Actions** - builds the web version and publishes it to GitHub Pages
